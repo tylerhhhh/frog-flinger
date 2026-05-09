@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://bh4ryk70xrpea"]
+
+[ext_resource type="Texture2D" uid="uid://b1mpxs4qeiimn" path="res://ui/art/panel_bg_2.png" id="1_4f7fj"]
+[ext_resource type="PackedScene" uid="uid://bvomqec6vx52t" path="res://world/arena.tscn" id="1_gjxf3"]
+[ext_resource type="Theme" uid="uid://cw5wojpnrllc7" path="res://themes/game_theme_01.tres" id="1_spvjk"]
+[ext_resource type="Script" uid="uid://bw1l3dbywcqcs" path="res://ui/hud.gd" id="2_cmo1i"]
+[ext_resource type="Texture2D" uid="uid://y0pxuxh84hpa" path="res://ui/art/heart_empty_icon1.png" id="3_gu74f"]
+[ext_resource type="PackedScene" uid="uid://bvxt0ta0x7ott" path="res://ui/game_over.tscn" id="3_spvjk"]
+[ext_resource type="Texture2D" uid="uid://bkjmqp047qdl8" path="res://ui/art/heart_icon1.png" id="4_i1eo7"]
+
+[node name="Main" type="Control" unique_id=1422872052]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_spvjk")
+script = ExtResource("2_cmo1i")
+empty_heart_icon = ExtResource("3_gu74f")
+
+[node name="Background" type="ColorRect" parent="." unique_id=177493083]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09671194, 0.0049316813, 0.18578303, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1220215881]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer" unique_id=1365394611]
+layout_mode = 2
+
+[node name="LeftPanel" type="MarginContainer" parent="HBoxContainer" unique_id=1700785491]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="LeftPanelBg" type="NinePatchRect" parent="HBoxContainer/LeftPanel" unique_id=557553645]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("1_4f7fj")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="LeftPanelMargins" type="MarginContainer" parent="HBoxContainer/LeftPanel" unique_id=231783826]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="LeftPanelVBox" type="VBoxContainer" parent="HBoxContainer/LeftPanel/LeftPanelMargins" unique_id=230854583]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox" unique_id=916665017]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Frog Flinger!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox" unique_id=198530926]
+layout_mode = 2
+
+[node name="StatsVBox" type="VBoxContainer" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox" unique_id=1187787093]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="HealthTitle" type="Label" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox" unique_id=983777952]
+layout_mode = 2
+text = "Health"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeartsHBox" type="HBoxContainer" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox" unique_id=2090216624]
+custom_minimum_size = Vector2(192, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="Heart1" type="TextureRect" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox/HeartsHBox" unique_id=742114789]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("4_i1eo7")
+
+[node name="Heart2" type="TextureRect" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox/HeartsHBox" unique_id=2140366780]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("4_i1eo7")
+
+[node name="Heart3" type="TextureRect" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox/HeartsHBox" unique_id=716700342]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("4_i1eo7")
+
+[node name="HealthNumber" type="Label" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox" unique_id=1411117708]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox" unique_id=221508878]
+layout_mode = 2
+
+[node name="WaveTitle" type="Label" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox" unique_id=885246113]
+layout_mode = 2
+text = "Wave"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaveNumber" type="Label" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox" unique_id=927445957]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator3" type="HSeparator" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox" unique_id=702893168]
+layout_mode = 2
+
+[node name="ScoreTitle" type="Label" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox" unique_id=1950733263]
+layout_mode = 2
+text = "Score"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreNumber" type="Label" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox" unique_id=1645495669]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator4" type="HSeparator" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox" unique_id=11680678]
+layout_mode = 2
+
+[node name="ComboTitle" type="Label" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox" unique_id=1825346753]
+layout_mode = 2
+text = "Combo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ComboNumber" type="Label" parent="HBoxContainer/LeftPanel/LeftPanelMargins/LeftPanelVBox/StatsVBox" unique_id=873551650]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "x0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator2" type="VSeparator" parent="HBoxContainer" unique_id=1152156201]
+layout_mode = 2
+
+[node name="Viewport" type="Control" parent="HBoxContainer" unique_id=102592255]
+custom_minimum_size = Vector2(544, 544)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ViewportBg" type="NinePatchRect" parent="HBoxContainer/Viewport" unique_id=1999630128]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+texture = ExtResource("1_4f7fj")
+draw_center = false
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="ViewportMargins" type="MarginContainer" parent="HBoxContainer/Viewport" unique_id=417155020]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="HBoxContainer/Viewport/ViewportMargins" unique_id=622583588]
+texture_filter = 1
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stretch = true
+stretch_shrink = 2
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/Viewport/ViewportMargins/SubViewportContainer" unique_id=1373257093]
+handle_input_locally = false
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="Arena" parent="HBoxContainer/Viewport/ViewportMargins/SubViewportContainer/SubViewport" unique_id=127088364 instance=ExtResource("1_gjxf3")]
+
+[node name="VSeparator3" type="VSeparator" parent="HBoxContainer" unique_id=1827880636]
+layout_mode = 2
+
+[node name="RightPanel" type="MarginContainer" parent="HBoxContainer" unique_id=1967403030]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="RightPanelMargins" type="MarginContainer" parent="HBoxContainer/RightPanel" unique_id=640826257]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/RightPanel/RightPanelMargins" unique_id=323211796]
+layout_mode = 2
+
+[node name="RightPanelBg" type="NinePatchRect" parent="HBoxContainer/RightPanel" unique_id=930726604]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("1_4f7fj")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="VSeparator4" type="VSeparator" parent="HBoxContainer" unique_id=324602685]
+layout_mode = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=44019938]
+
+[node name="GameOver" parent="CanvasLayer" unique_id=1874803772 instance=ExtResource("3_spvjk")]
+visible = false

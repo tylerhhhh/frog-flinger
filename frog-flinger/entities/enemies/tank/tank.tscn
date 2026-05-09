@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dp1hjp1yppik7"]
+
+[ext_resource type="PackedScene" uid="uid://b8t34prb5jy2f" path="res://entities/enemies/enemy_base/enemy_base.tscn" id="1_81iwg"]
+[ext_resource type="Script" uid="uid://brlxmu4gv328r" path="res://entities/enemies/tank/tank.gd" id="2_lxou8"]
+[ext_resource type="Texture2D" uid="uid://e3n8kelq5bjw" path="res://entities/enemies/tank/bull_frog_moving.png" id="3_uimi6"]
+[ext_resource type="Script" uid="uid://bdik5ghi1g2yx" path="res://entities/enemies/enemy_states/tank_chase_state.gd" id="4_uimi6"]
+[ext_resource type="Script" uid="uid://b6hc31hfxumti" path="res://entities/enemies/enemy_states/charge_state.gd" id="5_uimi6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhea1"]
+atlas = ExtResource("3_uimi6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eaxrb"]
+atlas = ExtResource("3_uimi6")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iivq6"]
+atlas = ExtResource("3_uimi6")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4faul"]
+atlas = ExtResource("3_uimi6")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhea1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhea1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eaxrb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iivq6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4faul")
+}],
+"loop": true,
+"name": &"moving",
+"speed": 5.0
+}]
+
+[node name="EnemyBase" unique_id=946728710 instance=ExtResource("1_81iwg")]
+script = ExtResource("2_lxou8")
+max_health = 2
+
+[node name="Sprite2D" parent="." index="0" unique_id=290852516]
+position = Vector2(0, -2)
+sprite_frames = SubResource("SpriteFrames_bhea1")
+animation = &"moving"
+frame_progress = 0.009928657
+speed_scale = 1.0
+
+[node name="StateMachine" parent="." index="3" unique_id=1462517226 node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Chase")
+
+[node name="Chase" type="Node" parent="StateMachine" index="0" unique_id=1691211975]
+script = ExtResource("4_uimi6")
+
+[node name="Charge" type="Node" parent="StateMachine" index="1" unique_id=608913618]
+script = ExtResource("5_uimi6")

@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://dkanuf37k3xsf"]
+
+[ext_resource type="Script" uid="uid://duovhxmi607b0" path="res://entities/frog/frog.gd" id="1_ksxvq"]
+[ext_resource type="Texture2D" uid="uid://bmil25ujo7r4x" path="res://entities/frog/frog_aiming_sheet.png" id="2_cc7yh"]
+[ext_resource type="Texture2D" uid="uid://dvojhxvx6lpta" path="res://entities/frog/frog_idle_sheet.png" id="3_kij5a"]
+[ext_resource type="Texture2D" uid="uid://dnoxfljti1slu" path="res://entities/frog/frog_moving_sheet.png" id="4_cc7yh"]
+[ext_resource type="Script" uid="uid://u03jn0hrps0y" path="res://systems/state_machine/state_machine.gd" id="5_jtj10"]
+[ext_resource type="Script" uid="uid://cos1yqxwikl2q" path="res://entities/frog/states/idle_state.gd" id="6_rg5n1"]
+[ext_resource type="Script" uid="uid://b8fadedod4dg5" path="res://entities/frog/states/aiming_state.gd" id="7_lmoaf"]
+[ext_resource type="Script" uid="uid://dnekscxm5j3w" path="res://entities/frog/states/moving_state.gd" id="8_iog4a"]
+[ext_resource type="Script" uid="uid://x6vf2rsywkmj" path="res://entities/frog/states/hurt_state.gd" id="9_cc7yh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6yo5"]
+atlas = ExtResource("2_cc7yh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgpsi"]
+atlas = ExtResource("2_cc7yh")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rt6yx"]
+atlas = ExtResource("2_cc7yh")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jumf5"]
+atlas = ExtResource("2_cc7yh")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e818"]
+atlas = ExtResource("3_kij5a")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qy2hs"]
+atlas = ExtResource("3_kij5a")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6y17w"]
+atlas = ExtResource("3_kij5a")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8axcs"]
+atlas = ExtResource("3_kij5a")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kij5a"]
+atlas = ExtResource("4_cc7yh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4bgv"]
+atlas = ExtResource("4_cc7yh")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jlne"]
+atlas = ExtResource("4_cc7yh")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3eop"]
+atlas = ExtResource("4_cc7yh")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r6yo5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6yo5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgpsi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rt6yx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jumf5")
+}],
+"loop": true,
+"name": &"aiming",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1e818")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qy2hs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6y17w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8axcs")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kij5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4bgv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jlne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3eop")
+}],
+"loop": true,
+"name": &"moving",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n0olo"]
+radius = 14.035668
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ksxvq"]
+radius = 14.035668
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ecp8e"]
+radius = 10.049875
+
+[node name="Frog" type="CharacterBody2D" unique_id=1010511074]
+collision_layer = 2
+script = ExtResource("1_ksxvq")
+
+[node name="AimLine" type="Line2D" parent="." unique_id=1379624362]
+width = 2.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1106463296]
+texture_filter = 1
+position = Vector2(0, -4)
+sprite_frames = SubResource("SpriteFrames_r6yo5")
+animation = &"moving"
+speed_scale = 2.0
+
+[node name="WallCollider" type="CollisionShape2D" parent="." unique_id=285046559]
+shape = SubResource("CircleShape2D_n0olo")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=2126259819]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1275993894]
+shape = SubResource("CircleShape2D_ksxvq")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=75731456]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=379870864]
+shape = SubResource("CircleShape2D_ecp8e")
+
+[node name="InvincibilityTimer" type="Timer" parent="." unique_id=160041135]
+one_shot = true
+
+[node name="FlickerTimer" type="Timer" parent="." unique_id=86435402]
+wait_time = 0.1
+
+[node name="StateMachine" type="Node" parent="." unique_id=1976614537 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("5_jtj10")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1254002516]
+script = ExtResource("6_rg5n1")
+
+[node name="Aiming" type="Node" parent="StateMachine" unique_id=486941874]
+script = ExtResource("7_lmoaf")
+
+[node name="Moving" type="Node" parent="StateMachine" unique_id=1194090656]
+script = ExtResource("8_iog4a")
+
+[node name="Hurt" type="Node" parent="StateMachine" unique_id=1123381692]
+script = ExtResource("9_cc7yh")
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
+[connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
+[connection signal="timeout" from="InvincibilityTimer" to="." method="_on_invincibility_timer_timeout"]

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b8t34prb5jy2f"]
+
+[ext_resource type="Script" uid="uid://c0l8cqacgi7f2" path="res://entities/enemies/enemy_base/enemy_base.gd" id="1_h6sbm"]
+[ext_resource type="Script" uid="uid://u03jn0hrps0y" path="res://systems/state_machine/state_machine.gd" id="2_uugph"]
+[ext_resource type="Script" uid="uid://8you0ltvva2f" path="res://entities/enemies/enemy_states/enemy_hurt.gd" id="3_uugph"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1efpl"]
+radius = 7.071068
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h6sbm"]
+radius = 12.0
+
+[node name="EnemyBase" type="Area2D" unique_id=946728710]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_h6sbm")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=290852516]
+texture_filter = 1
+speed_scale = 2.0
+
+[node name="HitBox" type="CollisionShape2D" parent="." unique_id=1587592119]
+shape = SubResource("CircleShape2D_1efpl")
+
+[node name="NeighborDetector" type="Area2D" parent="." unique_id=1985526120]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NeighborDetector" unique_id=472491983]
+shape = SubResource("CircleShape2D_h6sbm")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1462517226]
+script = ExtResource("2_uugph")
+
+[node name="Hurt" type="Node" parent="StateMachine" unique_id=1850899063]
+script = ExtResource("3_uugph")

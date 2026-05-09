@@ -1,0 +1,90 @@
+class_name Frog
+extends CharacterBody2D
+
+# Data for states 
+@export var max_drag_distance: float = 100
+@export var distance_to_start_drag: float = 32
+@export var max_velocity_to_start_drag: float = 100
+@export var launch_power: float = 500
+@export var friction: float = 5.0
+@export var bounce_damping: float = 0.6
+@export var max_health: int = 3
+@export var knockback_force: float = 300
+@export var invincibility_time: float = 2
+@export var damage: int = 1
+
+var health: int = max_health
+
+# Node references for states
+@onready var state_machine: StateMachine = $StateMachine
+@onready var aim_line: Line2D = $AimLine
+@onready var sprite: AnimatedSprite2D = $Sprite
+@onready var hurtbox: Area2D = $HurtBox
+@onready var hitbox: Area2D = $HitBox
+@onready var invincibility_timer: Timer = $InvincibilityTimer
+@onready var flicker_timer: Timer = $FlickerTimer
+
+# Store states as variables for easier access
+@onready var IDLE: State = $StateMachine/Idle
+@onready var AIMING: State = $StateMachine/Aiming
+@onready var MOVING: State = $StateMachine/Moving
+@onready var HURT: State = $StateMachine/Hurt
+
+func _ready() -> void:
+	health = max_health
+	invincibility_timer.wait_time = invincibility_time
+	
+	# Start statemachine
+	state_machine.start()
+
+func take_damage(source_position: Vector2) -> void:
+	if health <= 0:
+		return
+	
+	health -= 1
+	print("Health: ", health)
+	
+	Events.health_changed.emit(health)
+	
+	if health <= 0:
+		die()
+		return
+	
+	var knockback_dir := global_position - source_position
+	velocity = knockback_dir.normalized() * knockback_force
+	state_machine.change_state(HURT)
+
+func apply_movement(delta) -> void:
+	var collision := move_and_collide(velocity * delta)
+	if collision:
+		velocity = velocity.bounce(collision.get_normal()) * bounce_damping
+		
+		if velocity.x != 0:
+			sprite.flip_h = velocity.x < 0
+	else:
+		if velocity.x != 0:
+			sprite.flip_h = velocity.x < 0
+
+func can_start_drag() -> bool:
+	if global_position.distance_to(get_global_mouse_position()) < distance_to_start_drag:
+		return true
+	else:
+		return false
+
+func die() -> void:
+	velocity = Vector2.ZERO
+	flicker_timer.stop()
+	sprite.modulate = Color.WHITE
+	Events.player_died.emit()
+
+func _on_hit_box_area_entered(area: Area2D) -> void:
+	if state_machine.current_state:
+		state_machine.current_state.on_hitbox_entered(area)
+
+func _on_hurt_box_area_entered(area: Area2D) -> void:
+	if state_machine.current_state:
+		state_machine.current_state.on_hurtbox_entered(area)
+
+func _on_invincibility_timer_timeout() -> void:
+	if state_machine.current_state == HURT:
+		state_machine.change_state(IDLE)
