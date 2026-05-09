@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemySpawnData" format=3 uid="uid://diisf2wbbtbik"]
+
+[ext_resource type="Script" uid="uid://t7sj0352bas0" path="res://systems/spawning/enemy_spawn_data.gd" id="1_phivu"]
+[ext_resource type="PackedScene" uid="uid://dd0jounuaqi5s" path="res://entities/enemies/basic_chaser/basic_chaser.tscn" id="1_tmthm"]
+
+[resource]
+script = ExtResource("1_phivu")
+enemy_scene = ExtResource("1_tmthm")
+weight = 3.0
+metadata/_custom_type_script = "uid://t7sj0352bas0"

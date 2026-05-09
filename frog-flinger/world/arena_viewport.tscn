@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://bd2uhqw3ayoy6"]
-
-[ext_resource type="PackedScene" uid="uid://bvomqec6vx52t" path="res://world/arena.tscn" id="1_fc1k8"]
-
-[node name="ArenaViewport" type="SubViewport" unique_id=2047361869]
-size = Vector2i(256, 256)
-
-[node name="Arena" parent="." unique_id=127088364 instance=ExtResource("1_fc1k8")]

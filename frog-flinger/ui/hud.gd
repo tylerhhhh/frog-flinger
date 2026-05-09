@@ -17,6 +17,10 @@ extends Control
 func _ready() -> void:
 	Events.score_changed.connect(_on_score_changed)
 	Events.health_changed.connect(_on_health_changed)
+	WaveManager.wave_started.connect(_on_wave_changed)
+
+func _on_wave_changed(wave: int) -> void:
+	wave_label.text = "%d" % wave
 
 func _on_score_changed(score: int, combo: int) -> void:
 	score_label.text = "%d" % score

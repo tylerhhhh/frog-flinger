@@ -80,4 +80,5 @@ func _on_neighbor_exited(area: Area2D) -> void:
 
 func destroy() -> void: 
 	Events.enemy_died.emit(global_position)
+	WaveManager.report_killed()
 	queue_free()

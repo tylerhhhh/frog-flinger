@@ -42,7 +42,6 @@ func take_damage(source_position: Vector2) -> void:
 		return
 	
 	health -= 1
-	print("Health: ", health)
 	
 	Events.health_changed.emit(health)
 	
@@ -75,7 +74,7 @@ func die() -> void:
 	velocity = Vector2.ZERO
 	flicker_timer.stop()
 	sprite.modulate = Color.WHITE
-	Events.player_died.emit()
+	Events.player_died.emit(global_position)
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if state_machine.current_state:
