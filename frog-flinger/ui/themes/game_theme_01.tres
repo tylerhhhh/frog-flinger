@@ -1,0 +1,25 @@
+[gd_resource type="Theme" format=3 uid="uid://cw5wojpnrllc7"]
+
+[ext_resource type="FontFile" uid="uid://cbsplesd8yna3" path="res://ui/fonts/KiwiSoda.ttf" id="1_rkjp8"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_rkjp8"]
+color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sbtqg"]
+bg_color = Color(0, 0, 0, 0.5019608)
+corner_detail = 1
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_sbtqg"]
+color = Color(0, 0, 0, 0)
+
+[resource]
+default_font = ExtResource("1_rkjp8")
+default_font_size = 24
+HSeparator/styles/separator = SubResource("StyleBoxLine_rkjp8")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 8
+Label/font_sizes/font_size = 24
+Label/fonts/font = ExtResource("1_rkjp8")
+Panel/styles/panel = SubResource("StyleBoxFlat_sbtqg")
+VSeparator/styles/separator = SubResource("StyleBoxLine_sbtqg")

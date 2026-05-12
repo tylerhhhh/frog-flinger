@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bd86ye4o8sosg"]
 
-[ext_resource type="Texture2D" uid="uid://cueughj8myxr6" path="res://particles/particles_gore.png" id="1_f8vd4"]
+[ext_resource type="Texture2D" uid="uid://cueughj8myxr6" path="res://systems/particle_manager/particles/particles_gore.png" id="1_f8vd4"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3pyn2"]
 particles_animation = true

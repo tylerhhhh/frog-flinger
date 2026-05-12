@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://cbsplesd8yna3"
-path="res://.godot/imported/KiwiSoda.ttf-d53f35858b2b7e8407214d4e0f21f417.fontdata"
+path="res://.godot/imported/KiwiSoda.ttf-c80d114e614096e04638500c3df7d9f3.fontdata"
 
 [deps]
 
-source_file="res://fonts/KiwiSoda.ttf"
-dest_files=["res://.godot/imported/KiwiSoda.ttf-d53f35858b2b7e8407214d4e0f21f417.fontdata"]
+source_file="res://ui/fonts/KiwiSoda.ttf"
+dest_files=["res://.godot/imported/KiwiSoda.ttf-c80d114e614096e04638500c3df7d9f3.fontdata"]
 
 [params]
 

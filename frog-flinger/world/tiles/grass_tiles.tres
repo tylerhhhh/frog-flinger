@@ -1,9 +1,9 @@
 [gd_resource type="TileSet" format=3 uid="uid://b1x7lv3fnuad"]
 
-[ext_resource type="Texture2D" uid="uid://qgri1x2kf3tt" path="res://tiles/grass_tiles.png" id="1_otnqf"]
+[ext_resource type="Texture2D" uid="uid://qgri1x2kf3tt" path="res://world/tiles/grass_tiles.png" id="1_udpd3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_otnqf"]
-texture = ExtResource("1_otnqf")
+texture = ExtResource("1_udpd3")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0

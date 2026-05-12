@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvcw8ci12t2xy"
-path="res://.godot/imported/fly_moving.png-31fe7270f1c102cb1c3e4e076f966795.ctex"
+uid="uid://dtj7p35c2mmk2"
+path="res://.godot/imported/battery.png-3785b666bc04614f68117304ef5229a5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemies/basic_chaser/fly_moving.png"
-dest_files=["res://.godot/imported/fly_moving.png-31fe7270f1c102cb1c3e4e076f966795.ctex"]
+source_file="res://systems/items/active_items/battery.png"
+dest_files=["res://.godot/imported/battery.png-3785b666bc04614f68117304ef5229a5.ctex"]
 
 [params]
 

@@ -1,20 +1,34 @@
 class_name Frog
 extends CharacterBody2D
 
-# Data for states 
-@export var max_drag_distance: float = 100
-@export var distance_to_start_drag: float = 32
-@export var max_velocity_to_start_drag: float = 100
-@export var launch_power: float = 500
-@export var friction: float = 5.0
-@export var bounce_damping: float = 0.6
-@export var max_health: int = 3
-@export var knockback_force: float = 300
-@export var invincibility_time: float = 2
-@export var damage: int = 1
+#region Base Stats
+@export var base_max_drag_distance: float = 100
+@export var base_distance_to_start_drag: float = 32
+@export var base_max_velocity_to_start_drag: float = 100
+@export var base_launch_power: float = 500
+@export var base_friction: float = 5
+@export var base_bounce_damping: float = 0.6
+@export var base_max_health: int = 3
+@export var base_knockback_force: float = 300
+@export var base_invincibility_time: float = 2
+@export var base_damage: int = 1
+#endregion
 
-var health: int = max_health
+#region Current Stats
+var max_drag_distance          : float
+var distance_to_start_drag     : float
+var max_velocity_to_start_drag : float
+var launch_power               : float
+var friction                   : float
+var bounce_damping             : float
+var max_health                 : int
+var knockback_force            : float
+var invincibility_time         : float
+var damage                     : int
+var health                     : int
+#endregion
 
+#region References
 # Node references for states
 @onready var state_machine: StateMachine = $StateMachine
 @onready var aim_line: Line2D = $AimLine
@@ -30,12 +44,30 @@ var health: int = max_health
 @onready var MOVING: State = $StateMachine/Moving
 @onready var HURT: State = $StateMachine/Hurt
 
+# Inventory Reference
+@onready var inventory: Inventory = $Inventory
+#endregion
+
 func _ready() -> void:
+	reset_stats()
 	health = max_health
-	invincibility_timer.wait_time = invincibility_time
 	
+	# Set invincibility
+	invincibility_timer.wait_time = invincibility_time
 	# Start statemachine
 	state_machine.start()
+
+func reset_stats() -> void:
+	max_drag_distance          = base_max_drag_distance
+	distance_to_start_drag     = base_distance_to_start_drag
+	max_velocity_to_start_drag = base_max_velocity_to_start_drag
+	launch_power               = base_launch_power
+	friction                   = base_friction
+	bounce_damping             = base_bounce_damping
+	max_health                 = base_max_health
+	knockback_force            = base_knockback_force
+	invincibility_time         = base_invincibility_time
+	damage                     = base_damage
 
 func take_damage(source_position: Vector2) -> void:
 	if health <= 0:
@@ -44,6 +76,7 @@ func take_damage(source_position: Vector2) -> void:
 	health -= 1
 	
 	Events.health_changed.emit(health)
+	Events.player_damaged.emit(global_position)
 	
 	if health <= 0:
 		die()
@@ -52,6 +85,19 @@ func take_damage(source_position: Vector2) -> void:
 	var knockback_dir := global_position - source_position
 	velocity = knockback_dir.normalized() * knockback_force
 	state_machine.change_state(HURT)
+
+func heal(amount: int) -> void:
+	health += amount
+	if health > max_health:
+		health = max_health
+	Events.health_changed.emit(health)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("use_active"):
+		inventory.use_active()
+		return
+	if event.is_action_pressed("pause_game"):
+		GameManager.pause_game(true)
 
 func apply_movement(delta) -> void:
 	var collision := move_and_collide(velocity * delta)
@@ -75,6 +121,10 @@ func die() -> void:
 	flicker_timer.stop()
 	sprite.modulate = Color.WHITE
 	Events.player_died.emit(global_position)
+
+func attempt_pickup(pickup: ItemPickup, item: ItemData) -> void:
+	if inventory.receive_item(item):
+		pickup.destroy()
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if state_machine.current_state:

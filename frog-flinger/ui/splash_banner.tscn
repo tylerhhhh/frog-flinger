@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d4if7fbeqvlwh"]
 
 [ext_resource type="Script" uid="uid://bo6olgtsxtxgf" path="res://ui/splash_banner.gd" id="1_gcott"]
-[ext_resource type="Theme" uid="uid://cw5wojpnrllc7" path="res://themes/game_theme_01.tres" id="1_oaiko"]
+[ext_resource type="Theme" uid="uid://cw5wojpnrllc7" path="res://ui/themes/game_theme_01.tres" id="1_oaiko"]
 [ext_resource type="Texture2D" uid="uid://dpohcehrl87sy" path="res://ui/art/splash_banner_01.png" id="2_gcott"]
 
 [node name="SplashBanner" type="CanvasLayer" unique_id=513477242]

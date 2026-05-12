@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://b8fadedod4dg5" path="res://entities/frog/states/aiming_state.gd" id="7_lmoaf"]
 [ext_resource type="Script" uid="uid://dnekscxm5j3w" path="res://entities/frog/states/moving_state.gd" id="8_iog4a"]
 [ext_resource type="Script" uid="uid://x6vf2rsywkmj" path="res://entities/frog/states/hurt_state.gd" id="9_cc7yh"]
+[ext_resource type="Script" uid="uid://cdws3t3acewog" path="res://systems/inventory/inventory.gd" id="10_kij5a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r6yo5"]
 atlas = ExtResource("2_cc7yh")
@@ -173,6 +174,9 @@ script = ExtResource("8_iog4a")
 
 [node name="Hurt" type="Node" parent="StateMachine" unique_id=1123381692]
 script = ExtResource("9_cc7yh")
+
+[node name="Inventory" type="Node" parent="." unique_id=1454820069]
+script = ExtResource("10_kij5a")
 
 [connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]

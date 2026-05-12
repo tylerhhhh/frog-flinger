@@ -2,11 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://b1mpxs4qeiimn" path="res://ui/art/panel_bg_2.png" id="1_4f7fj"]
 [ext_resource type="PackedScene" uid="uid://bvomqec6vx52t" path="res://world/arena.tscn" id="1_gjxf3"]
-[ext_resource type="Theme" uid="uid://cw5wojpnrllc7" path="res://themes/game_theme_01.tres" id="1_spvjk"]
+[ext_resource type="Theme" uid="uid://cw5wojpnrllc7" path="res://ui/themes/game_theme_01.tres" id="1_spvjk"]
 [ext_resource type="Script" uid="uid://bw1l3dbywcqcs" path="res://ui/hud.gd" id="2_cmo1i"]
 [ext_resource type="Texture2D" uid="uid://y0pxuxh84hpa" path="res://ui/art/heart_empty_icon1.png" id="3_gu74f"]
-[ext_resource type="PackedScene" uid="uid://bvxt0ta0x7ott" path="res://ui/game_over.tscn" id="3_spvjk"]
 [ext_resource type="Texture2D" uid="uid://bkjmqp047qdl8" path="res://ui/art/heart_icon1.png" id="4_i1eo7"]
+[ext_resource type="PackedScene" uid="uid://ce5vwd6tbu7h4" path="res://ui/pause_menu.tscn" id="7_04q08"]
+[ext_resource type="PackedScene" uid="uid://cfne4kdndybp" path="res://ui/game_over_menu.tscn" id="8_04q08"]
+[ext_resource type="Texture2D" uid="uid://duvxo04ll41lh" path="res://ui/art/ui_shadow_64.png" id="9_vrojb"]
 
 [node name="Main" type="Control" unique_id=1422872052]
 layout_mode = 3
@@ -18,6 +20,7 @@ grow_vertical = 2
 theme = ExtResource("1_spvjk")
 script = ExtResource("2_cmo1i")
 empty_heart_icon = ExtResource("3_gu74f")
+heart_icon = ExtResource("4_i1eo7")
 
 [node name="Background" type="ColorRect" parent="." unique_id=177493083]
 layout_mode = 1
@@ -222,27 +225,24 @@ render_target_update_mode = 4
 
 [node name="Arena" parent="HBoxContainer/Viewport/ViewportMargins/SubViewportContainer/SubViewport" unique_id=127088364 instance=ExtResource("1_gjxf3")]
 
+[node name="PauseMenu" parent="HBoxContainer/Viewport/ViewportMargins" unique_id=1530703399 instance=ExtResource("7_04q08")]
+visible = false
+layout_mode = 2
+
+[node name="GameOverMenu" parent="HBoxContainer/Viewport/ViewportMargins" unique_id=63589984 instance=ExtResource("8_04q08")]
+visible = false
+layout_mode = 2
+
 [node name="VSeparator3" type="VSeparator" parent="HBoxContainer" unique_id=1827880636]
 layout_mode = 2
 
-[node name="RightPanel" type="MarginContainer" parent="HBoxContainer" unique_id=1967403030]
+[node name="RightPanel" type="MarginContainer" parent="HBoxContainer" unique_id=1757932933]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="RightPanelMargins" type="MarginContainer" parent="HBoxContainer/RightPanel" unique_id=640826257]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/RightPanel/RightPanelMargins" unique_id=323211796]
-layout_mode = 2
-
-[node name="RightPanelBg" type="NinePatchRect" parent="HBoxContainer/RightPanel" unique_id=930726604]
+[node name="RightPanelBg" type="NinePatchRect" parent="HBoxContainer/RightPanel" unique_id=1360579329]
 layout_mode = 2
 size_flags_horizontal = 3
 texture = ExtResource("1_4f7fj")
@@ -253,10 +253,136 @@ patch_margin_bottom = 16
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="VSeparator4" type="VSeparator" parent="HBoxContainer" unique_id=324602685]
+[node name="RightPanelMargins" type="MarginContainer" parent="HBoxContainer/RightPanel" unique_id=333370476]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="RightPanelVBox" type="VBoxContainer" parent="HBoxContainer/RightPanel/RightPanelMargins" unique_id=1195542463]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox" unique_id=1489590571]
 layout_mode = 2
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=44019938]
+[node name="InventoryVBox" type="VBoxContainer" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox" unique_id=661140610]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
 
-[node name="GameOver" parent="CanvasLayer" unique_id=1874803772 instance=ExtResource("3_spvjk")]
-visible = false
+[node name="ActiveLabel" type="Label" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox" unique_id=1296205782]
+layout_mode = 2
+text = "Active"
+horizontal_alignment = 1
+
+[node name="ActiveShadow" type="TextureRect" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox" unique_id=137268924]
+layout_mode = 2
+texture = ExtResource("9_vrojb")
+expand_mode = 4
+
+[node name="ActiveIcon" type="TextureRect" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox/ActiveShadow" unique_id=1763879858]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_i1eo7")
+
+[node name="ChargesLabel" type="Label" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox" unique_id=1945522843]
+layout_mode = 2
+text = "Charges: 0/0"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox" unique_id=451167905]
+layout_mode = 2
+
+[node name="PassivesLabel" type="Label" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox" unique_id=1194000228]
+layout_mode = 2
+text = "Passives"
+horizontal_alignment = 1
+
+[node name="PassivesVBox" type="VBoxContainer" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox" unique_id=894016858]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox/PassivesVBox" unique_id=25853967]
+layout_mode = 2
+alignment = 1
+
+[node name="PassiveShadow1" type="TextureRect" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox/PassivesVBox/HBoxContainer" unique_id=64535712]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("9_vrojb")
+
+[node name="PassiveIcon1" type="TextureRect" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox/PassivesVBox/HBoxContainer/PassiveShadow1" unique_id=849675233]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -26.0
+offset_right = 26.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_i1eo7")
+
+[node name="PassiveShadow2" type="TextureRect" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox/PassivesVBox/HBoxContainer" unique_id=91811827]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("9_vrojb")
+
+[node name="PassiveIcon2" type="TextureRect" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox/PassivesVBox/HBoxContainer/PassiveShadow2" unique_id=1433431596]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -26.0
+offset_right = 26.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_i1eo7")
+
+[node name="PassiveShadow3" type="TextureRect" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox/PassivesVBox" unique_id=1660783611]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("9_vrojb")
+
+[node name="PassiveIcon3" type="TextureRect" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox/InventoryVBox/PassivesVBox/PassiveShadow3" unique_id=409725115]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -26.0
+offset_right = 26.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_i1eo7")
+
+[node name="HSeparator2" type="HSeparator" parent="HBoxContainer/RightPanel/RightPanelMargins/RightPanelVBox" unique_id=1468508177]
+layout_mode = 2
+
+[node name="VSeparator4" type="VSeparator" parent="HBoxContainer" unique_id=324602685]
+layout_mode = 2

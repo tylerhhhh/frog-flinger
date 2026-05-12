@@ -2,21 +2,21 @@
 
 [ext_resource type="Script" uid="uid://pgitvse8ax2o" path="res://world/arena.gd" id="1_1o1ta"]
 [ext_resource type="PackedScene" uid="uid://dkanuf37k3xsf" path="res://entities/frog/frog.tscn" id="1_5fvor"]
-[ext_resource type="PackedScene" uid="uid://dd0jounuaqi5s" path="res://entities/enemies/basic_chaser/basic_chaser.tscn" id="2_24q8b"]
+[ext_resource type="PackedScene" uid="uid://dd0jounuaqi5s" path="res://entities/enemies/fly/basic_chaser.tscn" id="2_24q8b"]
 [ext_resource type="Script" uid="uid://bwbmklkffkww0" path="res://systems/particle_manager/particle_manager.gd" id="2_aitls"]
 [ext_resource type="Script" uid="uid://c2spp0efkh6l7" path="res://world/camera.gd" id="3_bgabe"]
 [ext_resource type="Script" uid="uid://cax2ir0f2xf7m" path="res://systems/spawning/spawner.gd" id="3_xryg2"]
 [ext_resource type="PackedScene" uid="uid://dp1hjp1yppik7" path="res://entities/enemies/tank/tank.tscn" id="4_xryg2"]
-[ext_resource type="PackedScene" uid="uid://bd86ye4o8sosg" path="res://particles/explosion_gore.tscn" id="7_aitls"]
+[ext_resource type="PackedScene" uid="uid://bd86ye4o8sosg" path="res://systems/particle_manager/particles/explosion_gore.tscn" id="7_aitls"]
 [ext_resource type="Script" uid="uid://t7sj0352bas0" path="res://systems/spawning/enemy_spawn_data.gd" id="7_iqt5n"]
-[ext_resource type="TileSet" uid="uid://b1x7lv3fnuad" path="res://tiles/grass_tiles.tres" id="7_oc064"]
+[ext_resource type="TileSet" uid="uid://b1x7lv3fnuad" path="res://world/tiles/grass_tiles.tres" id="7_oc064"]
 [ext_resource type="Resource" uid="uid://diisf2wbbtbik" path="res://systems/spawning/enemy_spawn_data/fly.tres" id="8_1o1ta"]
 [ext_resource type="Resource" uid="uid://chy2w5c7picl7" path="res://systems/spawning/enemy_spawn_data/bullfrog.tres" id="9_dtdt5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uot6q"]
 size = Vector2(256, 20)
 
-[node name="Arena" type="Node2D" unique_id=127088364]
+[node name="Arena" type="Node2D" unique_id=127088364 groups=["arena"]]
 texture_filter = 1
 script = ExtResource("1_1o1ta")
 
@@ -59,6 +59,10 @@ shape = SubResource("RectangleShape2D_uot6q")
 [node name="ParticleManager" type="Node2D" parent="." unique_id=1258207091]
 script = ExtResource("2_aitls")
 particles_gore = ExtResource("7_aitls")
+
+[node name="ItemEffects" type="Node2D" parent="." unique_id=876387373]
+
+[node name="ItemContainer" type="Node2D" parent="." unique_id=1419949840]
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1465133824]
 

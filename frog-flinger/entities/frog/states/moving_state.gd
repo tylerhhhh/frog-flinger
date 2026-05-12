@@ -44,4 +44,4 @@ func on_hitbox_entered(area: Area2D) -> void:
 		
 		# Knockback with forward and perpendicular direction
 		var knockback_dir := (perp + hit_dir * 0.5).normalized()
-		enemy.take_damage(frog.damage, knockback_dir)
+		enemy.take_damage(Events.DamageSource.DIRECT, frog.damage, knockback_dir)

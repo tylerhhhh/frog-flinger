@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PassiveItemData" format=3 uid="uid://kw5bbc3bjw0j"]
+
+[ext_resource type="Script" uid="uid://da5645p48f2qn" path="res://systems/items/passive_item_data.gd" id="1_hmn8h"]
+
+[resource]
+script = ExtResource("1_hmn8h")
+launch_power = 100.0
+item_name = "Thick Thighs"
+description = "Increased launch power."
+flavour_text = "Mommy? :3"
+metadata/_custom_type_script = "uid://da5645p48f2qn"

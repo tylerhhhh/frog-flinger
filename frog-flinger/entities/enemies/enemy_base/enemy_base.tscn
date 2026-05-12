@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://c0l8cqacgi7f2" path="res://entities/enemies/enemy_base/enemy_base.gd" id="1_h6sbm"]
 [ext_resource type="Script" uid="uid://u03jn0hrps0y" path="res://systems/state_machine/state_machine.gd" id="2_uugph"]
+[ext_resource type="Script" uid="uid://bk8ty4v5e6iem" path="res://systems/items/loot_pool.gd" id="2_vbb4a"]
 [ext_resource type="Script" uid="uid://8you0ltvva2f" path="res://entities/enemies/enemy_states/enemy_hurt.gd" id="3_uugph"]
+[ext_resource type="Resource" uid="uid://dphdai4cj2yeh" path="res://systems/items/loot_pools/wave_1_to_10.tres" id="3_ym14q"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1efpl"]
 radius = 7.071068
@@ -14,6 +16,8 @@ radius = 12.0
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_h6sbm")
+loot_pools = Array[ExtResource("2_vbb4a")]([ExtResource("3_ym14q")])
+drop_chance = 0.5
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=290852516]
 texture_filter = 1

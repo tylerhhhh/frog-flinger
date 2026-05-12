@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dd0jounuaqi5s"]
 
 [ext_resource type="PackedScene" uid="uid://b8t34prb5jy2f" path="res://entities/enemies/enemy_base/enemy_base.tscn" id="1_3y5ev"]
-[ext_resource type="Texture2D" uid="uid://dau0ngn6wx280" path="res://entities/enemies/basic_chaser/fly_moving_sheet.png" id="2_pri8c"]
+[ext_resource type="Texture2D" uid="uid://dau0ngn6wx280" path="res://entities/enemies/fly/fly_moving_sheet.png" id="2_pri8c"]
 [ext_resource type="Script" uid="uid://docxtplw41s6b" path="res://entities/enemies/enemy_states/basic_chase_state.gd" id="3_pri8c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ndekn"]

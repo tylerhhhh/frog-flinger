@@ -30,7 +30,7 @@ func on_hurtbox_entered(area: Area2D) -> void:
 		
 	var push_dir := entity.global_position.direction_to(enemy.global_position)
 	
-	enemy.take_damage(0, push_dir)
+	enemy.take_damage(Events.DamageSource.NONE, 0, push_dir)
 	
 	if enemy.state_machine.current_state != enemy.HURT:
 		enemy.state_machine.change_state(enemy.HURT)

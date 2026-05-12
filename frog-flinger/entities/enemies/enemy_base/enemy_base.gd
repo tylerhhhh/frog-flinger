@@ -6,6 +6,9 @@ extends Area2D
 @export var friction: float = 5
 @export var max_health: int = 1
 
+@export var loot_pools: Array[LootPool]
+@export var drop_chance: float = .1
+
 var health: int
 var neighbors: Array[EnemyBase] = []
 var hitbox_radius: float
@@ -53,10 +56,13 @@ func get_player() -> CharacterBody2D:
 func direction_to_entity(entity) -> Vector2:
 	return global_position.direction_to(entity.global_position)
 
-func take_damage(amount: int = 1, knockback_dir: Vector2 = Vector2.ZERO) -> void:
+func take_damage(source: Events.DamageSource, amount: int = 1, knockback_dir: Vector2 = Vector2.ZERO) -> void:
+	if health <= 0:
+		return
+	
 	health -= amount
 	if health <= 0:
-		destroy()
+		destroy(source)
 	
 	# Enter hurt state with knockback
 	var player := get_player()
@@ -78,7 +84,30 @@ func _on_neighbor_exited(area: Area2D) -> void:
 	if other_enemy:
 		neighbors.erase(other_enemy)
 
-func destroy() -> void: 
-	Events.enemy_died.emit(global_position)
+func _try_spawn_drop() -> void:
+	if loot_pools == null or randf() > drop_chance:
+		return
+		
+	var loot_pool = loot_pools.pick_random()
+	var item = loot_pool.pick_random(WaveManager.current_wave)
+	
+	if item == null:
+		return
+	
+	var pickup := preload("res://systems/items/item_pickup.tscn").instantiate()
+	
+	pickup.item_data = item
+	pickup.global_position = global_position
+	
+	var arena := get_tree().get_first_node_in_group("arena")
+	var item_container = arena.item_container
+	item_container.call_deferred("add_child", pickup)
+
+func destroy(source: Events.DamageSource) -> void: 
+	if is_queued_for_deletion():
+		return
+	
+	Events.enemy_died.emit(global_position, source)
 	WaveManager.report_killed()
+	_try_spawn_drop()
 	queue_free()

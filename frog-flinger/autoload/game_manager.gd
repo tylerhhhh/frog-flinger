@@ -10,6 +10,8 @@ var combo_timer: float = 0.0
 @export var combo_window: float = 2.0
 @export var wave_delay: float = 3
 
+signal game_paused(paused: bool)
+
 func _ready() -> void:
 	WaveManager.wave_cleared.connect(_on_wave_cleared)
 	await get_tree().create_timer(wave_delay).timeout
@@ -31,6 +33,10 @@ func start_game() -> void:
 	WaveManager.enemies_to_spawn = 0
 	WaveManager.spawning = false
 	WaveManager.start_next_wave()
+
+func pause_game(pause: bool) -> void:
+	get_tree().paused = pause
+	game_paused.emit(pause)
 
 func _on_wave_cleared(wave: int) -> void:
 	Events.show_splash.emit("Wave Cleared!", wave_delay * 0.8)
