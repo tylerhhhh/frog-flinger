@@ -18,20 +18,28 @@ func _ready() -> void:
 	start_game()
 
 func on_restart_requested() -> void:
-	print("Reloading scene...")
+	#print("Reloading scene...")
 	get_tree().reload_current_scene()
 
 func on_arena_ready() -> void:
-	print("Starting Game")
+	#print("Starting Game")
 	start_game()
 
 func start_game() -> void:
+	# Reset score & combo
 	score = 0
 	combo = 0
+	
+	# Reset WaveManager
 	WaveManager.current_wave = 0
 	WaveManager.enemies_alive = 0
 	WaveManager.enemies_to_spawn = 0
 	WaveManager.spawning = false
+	
+	# Refresh UI
+	UiManager.refresh(3, 3, 0, 0, 0, null, 0, 0, [])
+	
+	# Start wave 1
 	WaveManager.start_next_wave()
 
 func pause_game(pause: bool) -> void:
@@ -39,7 +47,7 @@ func pause_game(pause: bool) -> void:
 	game_paused.emit(pause)
 
 func _on_wave_cleared(wave: int) -> void:
-	Events.show_splash.emit("Wave Cleared!", wave_delay * 0.8)
+	#Events.show_splash.emit("Wave Cleared!", wave_delay * 0.8)
 	if wave % 10 == 0:
 		_start_boss_fight()
 	else:
@@ -57,11 +65,14 @@ func _process(delta: float) -> void:
 		combo_timer -= delta
 		if combo_timer <= 0:
 			combo = 0
-			Events.score_changed.emit(score, combo)
+			#Events.score_changed.emit(score, combo)
+			UiManager.combo_changed.emit(combo)
 
 func add_points(base_points: int) -> void:
 	combo += 1
 	combo_timer = combo_window
 	var total := base_points * combo
 	score += total
-	Events.score_changed.emit(score, combo)
+	#Events.score_changed.emit(score, combo)
+	UiManager.score_changed.emit(score)
+	UiManager.combo_changed.emit(combo)

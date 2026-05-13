@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://couhlgnxosayj"]
+
+[ext_resource type="Script" uid="uid://b8we32y5ohxe1" path="res://entities/enemies/enemy.gd" id="1_p8qxt"]
+[ext_resource type="Script" uid="uid://u03jn0hrps0y" path="res://systems/state_machine/state_machine.gd" id="1_pelsq"]
+[ext_resource type="Script" uid="uid://bk8ty4v5e6iem" path="res://systems/items/loot_pool.gd" id="2_sb13e"]
+[ext_resource type="Script" uid="uid://5qrvlfo5vcvd" path="res://entities/enemies/states/chase_state.gd" id="3_ieqow"]
+[ext_resource type="Script" uid="uid://bt81r562nliij" path="res://entities/enemies/states/hurt_state.gd" id="3_omlva"]
+[ext_resource type="Resource" uid="uid://dphdai4cj2yeh" path="res://systems/items/loot_pools/default_loot.tres" id="3_twyc1"]
+
+[node name="EnemyBody" type="CharacterBody2D" unique_id=1915853999]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_p8qxt")
+loot_pools = Array[ExtResource("2_sb13e")]([ExtResource("3_twyc1")])
+drop_chance = 0.2
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1529074714]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1667113712]
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=872726733]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1381713224]
+
+[node name="StateMachine" type="Node" parent="." unique_id=641840322]
+script = ExtResource("1_pelsq")
+
+[node name="Hurt" type="Node" parent="StateMachine" unique_id=749903738]
+script = ExtResource("3_omlva")
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=789914810]
+script = ExtResource("3_ieqow")

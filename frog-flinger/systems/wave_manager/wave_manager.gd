@@ -10,10 +10,11 @@ var spawning: bool = false
 
 func start_next_wave() -> void:
 	current_wave += 1
+	UiManager.wave_changed.emit(current_wave)
 	enemies_to_spawn = 5 + current_wave * 2 # Add better scaling logic later
 	enemies_alive = enemies_to_spawn
 	spawning = true
-	print("WaveManager emitting wave started for wave: ", current_wave)
+	#print("WaveManager emitting wave started for wave: ", current_wave)
 	wave_started.emit(current_wave)
 
 func report_spawned() -> void:

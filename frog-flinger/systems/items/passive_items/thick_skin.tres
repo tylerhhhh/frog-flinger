@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PassiveItemData" format=3 uid="uid://dj052vuw6hp2h"]
+
+[ext_resource type="Texture2D" uid="uid://y0pxuxh84hpa" path="res://ui/art/heart_empty_icon1.png" id="1_g77oi"]
+[ext_resource type="Script" uid="uid://da5645p48f2qn" path="res://systems/items/passive_items/passive_item_data.gd" id="1_kpygx"]
+
+[resource]
+script = ExtResource("1_kpygx")
+max_health = 1
+icon = ExtResource("1_g77oi")
+metadata/_custom_type_script = "uid://da5645p48f2qn"

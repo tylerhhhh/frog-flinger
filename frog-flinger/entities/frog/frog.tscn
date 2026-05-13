@@ -114,10 +114,10 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n0olo"]
-radius = 14.035668
+radius = 16.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ksxvq"]
-radius = 14.035668
+radius = 16.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ecp8e"]
 radius = 10.049875

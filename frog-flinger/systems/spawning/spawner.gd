@@ -1,8 +1,5 @@
 extends Node2D
 
-@export var basic_enemy_scene: PackedScene
-@export var tank_scene: PackedScene
-
 @export var spawn_pool: Array[EnemySpawnData]
 var valid_enemies: Array[EnemySpawnData]
 
@@ -13,14 +10,14 @@ var valid_enemies: Array[EnemySpawnData]
 @onready var spawn_timer: Timer = $Timer
 
 func _ready() -> void:
-	print("Spawner ready: ", self.get_instance_id())
+	#print("Spawner ready: ", self.get_instance_id())
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
 	WaveManager.wave_started.connect(_on_wave_started)
 	WaveManager.wave_cleared.connect(_on_wave_cleared)
-	print("Spawner connected to WaveManger")
+	#print("Spawner connected to WaveManger")
 
 func _on_wave_started(wave: int) -> void:
-	print("Spawner ", self.get_instance_id(), " received wave started, wave: ", wave)
+	#print("Spawner ", self.get_instance_id(), " received wave started, wave: ", wave)
 	_get_valid_enemies(wave)
 	spawn_timer.start()
 
@@ -39,11 +36,11 @@ func _on_spawn_timer_timeout() -> void:
 
 func _get_valid_enemies(wave: int) -> Array[EnemySpawnData]:
 	valid_enemies.clear()
-	print("Getting Valid Enemies")
+	#print("Getting Valid Enemies")
 	for enemy in spawn_pool:
 		if enemy.min_wave <= wave and (enemy.max_wave >= wave or enemy.max_wave == 0):
 			valid_enemies.append(enemy)
-	print(valid_enemies.size(), " valid enemies")
+	#print(valid_enemies.size(), " valid enemies")
 	return valid_enemies
 
 func _pick_enemy() -> EnemySpawnData:
@@ -60,8 +57,13 @@ func _pick_enemy() -> EnemySpawnData:
 	
 
 func _spawn_enemy() -> void:
-	var enemy := _pick_enemy().enemy_scene.instantiate()
+	var scene := _pick_enemy().enemy_scene
+	if not scene:
+		return
+	var enemy := scene.instantiate()
+	
 	enemy.global_position = _get_random_spawn_pos()
+	enemy.global_position = Vector2(128,128)
 	enemy_container.add_child(enemy)
 
 func _get_random_spawn_pos() -> Vector2:

@@ -29,19 +29,8 @@ func input(event: InputEvent) -> void:
 
 
 func on_hitbox_entered(area: Area2D) -> void:
-	if area is EnemyBase:
-		var frog := entity as Frog
-		var enemy := area as EnemyBase
-		
-		Events.enemy_smash.emit(frog.global_position, frog.velocity.length())
-		
-		# Knockback to the sides
-		var hit_dir := frog.velocity.normalized()
-		var to_enemy := enemy.global_position - frog.global_position
-		var perp := Vector2(-hit_dir.y, hit_dir.x)
-		if perp.dot(to_enemy) < 0:
-			perp = -perp
-		
-		# Knockback with forward and perpendicular direction
-		var knockback_dir := (perp + hit_dir * 0.5).normalized()
-		enemy.take_damage(Events.DamageSource.DIRECT, frog.damage, knockback_dir)
+	var enemy := area.get_parent() as Enemy
+	if not enemy:
+		return
+	Events.enemy_smash.emit(entity.global_position, entity.velocity.length())
+	enemy.hit(1, entity.velocity, entity.global_position, Events.DamageSource.DIRECT)

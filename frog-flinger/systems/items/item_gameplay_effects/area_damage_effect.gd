@@ -11,8 +11,8 @@ func execute(caster: Node2D, inventory: Inventory) -> void:
 	
 	
 	for enemy in enemies:
-		enemy = enemy as EnemyBase
+		enemy = enemy as Enemy
 		if enemy.global_position.distance_to(caster.global_position) <= radius:
 			var knockback_dir = (enemy.global_position - caster.global_position).normalized()
 			
-			enemy.take_damage(Events.DamageSource.ITEM, damage, knockback_dir)
+			enemy.hit(damage, knockback_dir * knockback_force, enemy.global_position, Events.DamageSource.ITEM)

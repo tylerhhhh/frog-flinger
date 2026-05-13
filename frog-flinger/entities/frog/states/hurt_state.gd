@@ -24,16 +24,13 @@ func input(event: InputEvent) -> void:
 		state_machine.change_state(frog.AIMING)
 
 func on_hurtbox_entered(area: Area2D) -> void:
-	var enemy := area as EnemyBase
+	var enemy := area.get_parent() as Enemy
 	if not enemy:
 		return
 		
 	var push_dir := entity.global_position.direction_to(enemy.global_position)
 	
-	enemy.take_damage(Events.DamageSource.NONE, 0, push_dir)
-	
-	if enemy.state_machine.current_state != enemy.HURT:
-		enemy.state_machine.change_state(enemy.HURT)
+	enemy.hit(0, entity.velocity, entity.global_position, Events.DamageSource.NONE)
 
 func exit() -> void:
 	var frog := entity as Frog

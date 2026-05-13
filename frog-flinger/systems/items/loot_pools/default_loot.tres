@@ -4,20 +4,31 @@
 [ext_resource type="Script" uid="uid://bk8ty4v5e6iem" path="res://systems/items/loot_pool.gd" id="2_4k4u8"]
 [ext_resource type="Resource" uid="uid://c2glmvnp8fax0" path="res://systems/items/consumable_items/heart.tres" id="2_opup2"]
 [ext_resource type="Resource" uid="uid://br3buuua1wmem" path="res://systems/items/active_items/battery.tres" id="3_peooo"]
+[ext_resource type="Resource" uid="uid://kw5bbc3bjw0j" path="res://systems/items/passive_items/thick_thighs.tres" id="4_peooo"]
+[ext_resource type="Resource" uid="uid://dj052vuw6hp2h" path="res://systems/items/passive_items/thick_skin.tres" id="5_nyptk"]
 
 [sub_resource type="Resource" id="Resource_nyptk"]
 script = ExtResource("1_2c3hl")
 item = ExtResource("2_opup2")
-weight = 8.0
+weight = 5.0
 metadata/_custom_type_script = "uid://b4ab2q16gndxo"
 
 [sub_resource type="Resource" id="Resource_gsw4x"]
 script = ExtResource("1_2c3hl")
 item = ExtResource("3_peooo")
-weight = 2.0
+metadata/_custom_type_script = "uid://b4ab2q16gndxo"
+
+[sub_resource type="Resource" id="Resource_h0ywo"]
+script = ExtResource("1_2c3hl")
+item = ExtResource("4_peooo")
+metadata/_custom_type_script = "uid://b4ab2q16gndxo"
+
+[sub_resource type="Resource" id="Resource_nthiy"]
+script = ExtResource("1_2c3hl")
+item = ExtResource("5_nyptk")
 metadata/_custom_type_script = "uid://b4ab2q16gndxo"
 
 [resource]
 script = ExtResource("2_4k4u8")
-entries = Array[ExtResource("1_2c3hl")]([SubResource("Resource_nyptk"), SubResource("Resource_gsw4x")])
+entries = Array[ExtResource("1_2c3hl")]([SubResource("Resource_nyptk"), SubResource("Resource_gsw4x"), SubResource("Resource_h0ywo"), SubResource("Resource_nthiy")])
 metadata/_custom_type_script = "uid://bk8ty4v5e6iem"

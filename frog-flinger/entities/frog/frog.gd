@@ -75,14 +75,24 @@ func take_damage(source_position: Vector2) -> void:
 	
 	health -= 1
 	
-	Events.health_changed.emit(health)
+	UiManager.health_changed.emit(health, max_health)
 	Events.player_damaged.emit(global_position)
 	
 	if health <= 0:
 		die()
 		return
 	
-	var knockback_dir := global_position - source_position
+	# Knockback to the sides
+	var hit_dir := global_position - source_position
+	var to_enemy := source_position - global_position
+	var perp := Vector2(-hit_dir.y, hit_dir.x)
+	if perp.dot(to_enemy) < 0:
+		perp = -perp
+		
+	# Knockback with forward and perpendicular direction
+	var knockback_dir := (perp + hit_dir * 0.5).normalized()
+	
+	#var knockback_dir := global_position - source_position
 	velocity = knockback_dir.normalized() * knockback_force
 	state_machine.change_state(HURT)
 
@@ -90,7 +100,7 @@ func heal(amount: int) -> void:
 	health += amount
 	if health > max_health:
 		health = max_health
-	Events.health_changed.emit(health)
+	UiManager.health_changed.emit(health, max_health)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("use_active"):
@@ -123,6 +133,7 @@ func die() -> void:
 	Events.player_died.emit(global_position)
 
 func attempt_pickup(pickup: ItemPickup, item: ItemData) -> void:
+	print("Attempt Pickup: ", pickup.name, " - ", item.item_name)
 	if inventory.receive_item(item):
 		pickup.destroy()
 

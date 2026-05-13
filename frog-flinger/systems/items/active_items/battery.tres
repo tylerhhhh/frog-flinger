@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="ActiveItemData" format=3 uid="uid://br3buuua1wmem"]
 
-[ext_resource type="Script" uid="uid://c4mivlhqh01f4" path="res://systems/items/active_item_data.gd" id="1_ayac6"]
+[ext_resource type="Script" uid="uid://c4mivlhqh01f4" path="res://systems/items/active_items/active_item_data.gd" id="1_ayac6"]
 [ext_resource type="PackedScene" uid="uid://cltb6th6kk52c" path="res://systems/items/item_visual_effects/effect_lightning.tscn" id="1_nl3fy"]
-[ext_resource type="Script" uid="uid://ij0ili1l2t5j" path="res://systems/items/item_gameplay_effect.gd" id="2_cviux"]
+[ext_resource type="Script" uid="uid://ij0ili1l2t5j" path="res://systems/items/item_gameplay_effects/item_gameplay_effect.gd" id="2_cviux"]
 [ext_resource type="Script" uid="uid://h5jpiaoumcl3" path="res://systems/items/item_gameplay_effects/area_damage_effect.gd" id="3_nl3fy"]
 [ext_resource type="Texture2D" uid="uid://dtj7p35c2mmk2" path="res://systems/items/active_items/battery.png" id="4_ba8bv"]
 

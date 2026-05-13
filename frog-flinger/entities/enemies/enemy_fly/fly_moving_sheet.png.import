@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvcw8ci12t2xy"
-path="res://.godot/imported/fly_moving.png-7d4b64b1856f8b99ac6146cb309896dd.ctex"
+uid="uid://cww5xddbrrlbf"
+path="res://.godot/imported/fly_moving_sheet.png-96ca86926be28b14f5c2444d3e8f5d8e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemies/fly/fly_moving.png"
-dest_files=["res://.godot/imported/fly_moving.png-7d4b64b1856f8b99ac6146cb309896dd.ctex"]
+source_file="res://entities/enemies/enemy_fly/fly_moving_sheet.png"
+dest_files=["res://.godot/imported/fly_moving_sheet.png-96ca86926be28b14f5c2444d3e8f5d8e.ctex"]
 
 [params]
 

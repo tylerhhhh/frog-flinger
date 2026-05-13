@@ -1,11 +1,15 @@
 [gd_resource type="Resource" script_class="PassiveItemData" format=3 uid="uid://kw5bbc3bjw0j"]
 
-[ext_resource type="Script" uid="uid://da5645p48f2qn" path="res://systems/items/passive_item_data.gd" id="1_hmn8h"]
+[ext_resource type="Script" uid="uid://da5645p48f2qn" path="res://systems/items/passive_items/passive_item_data.gd" id="1_hmn8h"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hmn8h"]
+size = Vector2(16, 16)
 
 [resource]
 script = ExtResource("1_hmn8h")
 launch_power = 100.0
 item_name = "Thick Thighs"
+icon = SubResource("PlaceholderTexture2D_hmn8h")
 description = "Increased launch power."
 flavour_text = "Mommy? :3"
 metadata/_custom_type_script = "uid://da5645p48f2qn"
