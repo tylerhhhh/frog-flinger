@@ -10,8 +10,6 @@ func enter() -> void:
 func physics_process(delta: float) -> void:
 	var frog := entity as Frog
 	frog.velocity = frog.velocity.move_toward(Vector2.ZERO, frog.friction * 100 * delta)
-	
-	frog.apply_movement(delta)
 
 func input(event: InputEvent) -> void:
 	if not event is InputEventMouseButton:
@@ -21,16 +19,17 @@ func input(event: InputEvent) -> void:
 	
 	var frog := entity as Frog
 	if frog.can_start_drag():
-		state_machine.change_state(frog.AIMING)
+		state_machine.change_state(frog.aiming_state)
 
 func on_hurtbox_entered(area: Area2D) -> void:
 	var enemy := area.get_parent() as Enemy
+	var frog := entity as Frog
 	if not enemy:
 		return
 		
 	var push_dir := entity.global_position.direction_to(enemy.global_position)
 	
-	enemy.hit(0, entity.velocity, entity.global_position, Events.DamageSource.NONE)
+	enemy.hit(0, push_dir, entity.global_position, frog.knockback_force, Events.DamageSource.NONE, true)
 
 func exit() -> void:
 	var frog := entity as Frog

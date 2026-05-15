@@ -16,6 +16,8 @@ func process(delta: float) -> void:
 	var frog := entity as Frog
 	var drag_vector := drag_anchor - frog.get_global_mouse_position()
 	
+	frog.velocity = frog.velocity.move_toward(Vector2.ZERO, frog.friction * 100 * delta)
+	
 	if drag_vector.length() > frog.max_drag_distance:
 		drag_vector = drag_vector.normalized() * frog.max_drag_distance
 	
@@ -41,11 +43,12 @@ func input(event: InputEvent) -> void:
 	var power_ratio := drag_length / frog.max_drag_distance
 	
 	frog.velocity = drag_vector.normalized() * frog.launch_power * power_ratio
-	state_machine.change_state(frog.MOVING)
+	state_machine.change_state(frog.moving_state)
 
 func on_hurtbox_entered(area: Area2D) -> void:
 	var frog := entity as Frog
-	frog.take_damage(area.global_position)
+	var enemy := area.get_parent() as Enemy
+	frog.hit(1, enemy.velocity, enemy.global_position, enemy.knockback_force, Events.DamageSource.DIRECT)
 
 func exit() -> void:
 	var frog := entity as Frog

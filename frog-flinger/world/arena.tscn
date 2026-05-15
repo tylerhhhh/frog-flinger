@@ -11,9 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://cntmoudbqs0d5" path="res://entities/enemies/enemy_fly/enemy_fly.tscn" id="7_tkgmq"]
 [ext_resource type="PackedScene" uid="uid://dkh8ac0icn3qg" path="res://entities/enemies/enemy_bull_frog/enemy_bull_frog.tscn" id="8_nai8d"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uot6q"]
-size = Vector2(256, 20)
-
 [sub_resource type="Resource" id="Resource_nai8d"]
 script = ExtResource("7_iqt5n")
 enemy_scene = ExtResource("7_tkgmq")
@@ -26,6 +23,12 @@ enemy_scene = ExtResource("8_nai8d")
 weight = 1.0
 min_wave = 5
 metadata/_custom_type_script = "uid://t7sj0352bas0"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uot6q"]
+size = Vector2(256, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nai8d"]
+size = Vector2(320, 16)
 
 [node name="Arena" type="Node2D" unique_id=127088364 groups=["arena"]]
 texture_filter = 1
@@ -40,32 +43,6 @@ tile_set = ExtResource("7_oc064")
 [node name="Flowers" type="TileMapLayer" parent="Background" unique_id=392924392]
 tile_map_data = PackedByteArray("AAAAAAoAAQACAAAAAAABAAAAAQACAAAAAAABAA4AAQACAAAAAAACAAsAAQACAAAAAAADAAUAAQACAAAAAAAEAAMAAQADAAEAAAAFAA8AAQACAAAAAAAHAAoAAQACAAAAAAAIAAAAAQADAAAAAAAKAAcAAQACAAEAAAALAAwAAQACAAAAAAAPAAAAAQACAAAAAAAAAAMAAQADAAAAAAAAAAYAAQADAAAAAAACAAAAAQADAAAAAAACAA0AAQADAAAAAAADAAoAAQADAAAAAAAEAAEAAQADAAAAAAAFAAcAAQADAAAAAAAHAA8AAQACAAEAAAAIAAcAAQADAAAAAAAJAAIAAQADAAAAAAAJAAgAAQADAAAAAAAJAAkAAQADAAAAAAAMAA0AAQADAAAAAAANAAgAAQADAAAAAAANAA0AAQADAAAAAAAOAAEAAQADAAAAAAAOAA8AAQADAAAAAAAAAAkAAQACAAEAAAAAAA4AAQACAAEAAAABAA0AAQACAAEAAAACAA8AAQACAAEAAAAEAAwAAQACAAEAAAAFAAgAAQACAAEAAAAGAAMAAQACAAEAAAAHAAsAAQACAAEAAAAKAAEAAQACAAEAAAALAAEAAQACAAEAAAALAAUAAQACAAEAAAAMAAsAAQACAAEAAAANAAEAAQACAAEAAAANAAMAAQACAAEAAAANAA8AAQACAAEAAAAOAAMAAQACAAEAAAAOAAoAAQACAAEAAAAAAAcAAQADAAEAAAACAAIAAQADAAEAAAADAA0AAQADAAEAAAAEAAQAAQADAAEAAAAHAAUAAQADAAEAAAAIAA0AAQADAAEAAAAJAAMAAQADAAEAAAAJAAcAAQADAAEAAAAJAAwAAQADAAEAAAAKAA8AAQADAAEAAAALAAQAAQADAAEAAAAMAAYAAQADAAEAAAANAAIAAQADAAEAAAA=")
 tile_set = ExtResource("7_oc064")
-
-[node name="WallNorth" type="StaticBody2D" parent="Background" unique_id=282484588]
-position = Vector2(128, -10)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/WallNorth" unique_id=670421711]
-shape = SubResource("RectangleShape2D_uot6q")
-
-[node name="WallSouth" type="StaticBody2D" parent="Background" unique_id=536554662]
-position = Vector2(128, 266)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/WallSouth" unique_id=2129324389]
-shape = SubResource("RectangleShape2D_uot6q")
-
-[node name="WallEast" type="StaticBody2D" parent="Background" unique_id=1147342641]
-position = Vector2(266, 128)
-rotation = 1.5707964
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/WallEast" unique_id=2092341893]
-shape = SubResource("RectangleShape2D_uot6q")
-
-[node name="WallWest" type="StaticBody2D" parent="Background" unique_id=410600512]
-position = Vector2(-10, 128)
-rotation = 1.5707964
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/WallWest" unique_id=997098924]
-shape = SubResource("RectangleShape2D_uot6q")
 
 [node name="ParticleManager" type="Node2D" parent="." unique_id=1258207091]
 script = ExtResource("2_aitls")
@@ -91,3 +68,67 @@ position = Vector2(128, 128)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1409564798]
 position = Vector2(128, 128)
 script = ExtResource("3_bgabe")
+
+[node name="Walls - Player" type="Node" parent="." unique_id=1405767908]
+
+[node name="WallNorth" type="StaticBody2D" parent="Walls - Player" unique_id=282484588]
+position = Vector2(128, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls - Player/WallNorth" unique_id=670421711]
+shape = SubResource("RectangleShape2D_uot6q")
+
+[node name="WallSouth" type="StaticBody2D" parent="Walls - Player" unique_id=536554662]
+position = Vector2(128, 264)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls - Player/WallSouth" unique_id=2129324389]
+shape = SubResource("RectangleShape2D_uot6q")
+
+[node name="WallEast" type="StaticBody2D" parent="Walls - Player" unique_id=1147342641]
+position = Vector2(264, 128)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls - Player/WallEast" unique_id=2092341893]
+shape = SubResource("RectangleShape2D_uot6q")
+
+[node name="WallWest" type="StaticBody2D" parent="Walls - Player" unique_id=410600512]
+position = Vector2(-8, 128)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls - Player/WallWest" unique_id=997098924]
+shape = SubResource("RectangleShape2D_uot6q")
+
+[node name="Walls - Enemies" type="Node" parent="." unique_id=1081996308]
+
+[node name="WallNorth" type="StaticBody2D" parent="Walls - Enemies" unique_id=183372890]
+position = Vector2(128, -40)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls - Enemies/WallNorth" unique_id=378238608]
+shape = SubResource("RectangleShape2D_nai8d")
+
+[node name="WallSouth" type="StaticBody2D" parent="Walls - Enemies" unique_id=1389174612]
+position = Vector2(128, 296)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls - Enemies/WallSouth" unique_id=905254293]
+shape = SubResource("RectangleShape2D_nai8d")
+
+[node name="WallEast" type="StaticBody2D" parent="Walls - Enemies" unique_id=1900321952]
+position = Vector2(296, 128)
+rotation = 1.5707964
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls - Enemies/WallEast" unique_id=1541552666]
+shape = SubResource("RectangleShape2D_nai8d")
+
+[node name="WallWest" type="StaticBody2D" parent="Walls - Enemies" unique_id=1310575774]
+position = Vector2(-40, 128)
+rotation = 1.5707964
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls - Enemies/WallWest" unique_id=1569594255]
+shape = SubResource("RectangleShape2D_nai8d")

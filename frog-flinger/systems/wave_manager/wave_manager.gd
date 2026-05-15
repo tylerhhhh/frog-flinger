@@ -9,6 +9,10 @@ var enemies_alive: int = 0
 var spawning: bool = false
 
 func start_next_wave() -> void:
+	enemies_alive = 0
+	enemies_to_spawn = 0
+	spawning = false
+	
 	current_wave += 1
 	UiManager.wave_changed.emit(current_wave)
 	enemies_to_spawn = 5 + current_wave * 2 # Add better scaling logic later
@@ -19,10 +23,16 @@ func start_next_wave() -> void:
 
 func report_spawned() -> void:
 	enemies_to_spawn -= 1
+	#print("Spawned: to_spawn=", enemies_to_spawn, " alive=", enemies_alive)
 	if enemies_to_spawn <= 0:
 		spawning = false
 
 func report_killed() -> void:
+	if enemies_alive <= 0:
+		return
+	
 	enemies_alive -= 1
-	if enemies_alive <= 0 and enemies_to_spawn <= 0:
+	#print("Killed: to_spawn=", enemies_to_spawn, " alive=", enemies_alive)
+	if enemies_alive <= 0 and enemies_to_spawn <= 0 and not spawning:
+		#print("Wave Clear Triggered")
 		wave_cleared.emit(current_wave)

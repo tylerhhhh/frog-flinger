@@ -49,6 +49,7 @@ radius = 4.0
 [node name="EnemyBody" unique_id=1915853999 instance=ExtResource("1_wwbno")]
 script = ExtResource("2_oi7ch")
 drop_chance = 0.15
+friction = 3.0
 
 [node name="Sprite" parent="." index="0" unique_id=1529074714]
 sprite_frames = SubResource("SpriteFrames_5b1k6")

@@ -78,9 +78,8 @@ alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 32
-text = "WAVE 1"
+text = "WAVE"
 horizontal_alignment = 1
-uppercase = true
 
 [node name="HealthContainer" type="HBoxContainer" parent="HBoxContainer/LeftPanel/NinePatchRect/MarginContainer/VBoxContainer" unique_id=1275451172]
 layout_mode = 2

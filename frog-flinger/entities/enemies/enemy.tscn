@@ -3,16 +3,23 @@
 [ext_resource type="Script" uid="uid://b8we32y5ohxe1" path="res://entities/enemies/enemy.gd" id="1_p8qxt"]
 [ext_resource type="Script" uid="uid://u03jn0hrps0y" path="res://systems/state_machine/state_machine.gd" id="1_pelsq"]
 [ext_resource type="Script" uid="uid://bk8ty4v5e6iem" path="res://systems/items/loot_pool.gd" id="2_sb13e"]
-[ext_resource type="Script" uid="uid://5qrvlfo5vcvd" path="res://entities/enemies/states/chase_state.gd" id="3_ieqow"]
-[ext_resource type="Script" uid="uid://bt81r562nliij" path="res://entities/enemies/states/hurt_state.gd" id="3_omlva"]
+[ext_resource type="Script" uid="uid://5qrvlfo5vcvd" path="res://entities/states/enemy_states/enemy_chase_state.gd" id="3_ieqow"]
+[ext_resource type="Script" uid="uid://bt81r562nliij" path="res://entities/states/enemy_states/enemy_hurt_state.gd" id="3_omlva"]
 [ext_resource type="Resource" uid="uid://dphdai4cj2yeh" path="res://systems/items/loot_pools/default_loot.tres" id="3_twyc1"]
+[ext_resource type="Script" uid="uid://bdufhbx4nnyhp" path="res://entities/states/character_states/knockback_state.gd" id="7_ipr6v"]
 
-[node name="EnemyBody" type="CharacterBody2D" unique_id=1915853999]
+[node name="EnemyBody" type="CharacterBody2D" unique_id=1915853999 node_paths=PackedStringArray("state_machine", "knockback_state", "hurt_state", "sprite", "invincibility_timer") groups=["enemies"]]
 collision_layer = 4
-collision_mask = 5
+collision_mask = 8
 script = ExtResource("1_p8qxt")
 loot_pools = Array[ExtResource("2_sb13e")]([ExtResource("3_twyc1")])
 drop_chance = 0.2
+state_machine = NodePath("StateMachine")
+knockback_state = NodePath("StateMachine/Knockback")
+hurt_state = NodePath("StateMachine/Hurt")
+sprite = NodePath("Sprite")
+max_health = 1
+invincibility_timer = NodePath("InvincibilityTimer")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1529074714]
 
@@ -32,3 +39,9 @@ script = ExtResource("3_omlva")
 
 [node name="Chase" type="Node" parent="StateMachine" unique_id=789914810]
 script = ExtResource("3_ieqow")
+
+[node name="Knockback" type="Node" parent="StateMachine" unique_id=2051665141]
+script = ExtResource("7_ipr6v")
+
+[node name="InvincibilityTimer" type="Timer" parent="." unique_id=233538138]
+one_shot = true

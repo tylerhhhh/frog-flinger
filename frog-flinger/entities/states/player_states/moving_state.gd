@@ -12,10 +12,8 @@ func physics_process(delta: float) -> void:
 	frog.velocity = frog.velocity.move_toward(Vector2.ZERO, frog.friction * 100 * delta)
 	
 	if frog.velocity.length_squared() < 200:
-		state_machine.change_state(frog.IDLE)
+		state_machine.change_state(frog.idle_state)
 		return
-	
-	frog.apply_movement(delta)
 
 func input(event: InputEvent) -> void:
 	if not event is InputEventMouseButton:
@@ -25,7 +23,7 @@ func input(event: InputEvent) -> void:
 	
 	var frog := entity as Frog
 	if frog.can_start_drag() and frog.velocity.length() < frog.max_velocity_to_start_drag:
-		state_machine.change_state(frog.AIMING)
+		state_machine.change_state(frog.aiming_state)
 
 
 func on_hitbox_entered(area: Area2D) -> void:
@@ -33,4 +31,4 @@ func on_hitbox_entered(area: Area2D) -> void:
 	if not enemy:
 		return
 	Events.enemy_smash.emit(entity.global_position, entity.velocity.length())
-	enemy.hit(1, entity.velocity, entity.global_position, Events.DamageSource.DIRECT)
+	enemy.hit(1, entity.velocity, entity.global_position, entity.knockback_force, Events.DamageSource.DIRECT)

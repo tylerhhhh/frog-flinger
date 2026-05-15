@@ -22,10 +22,10 @@ func enter() -> void:
 func physics_process(delta: float) -> void:
 	var enemy := entity as Enemy
 	
-	print("Charge State Collisions: ", enemy.get_slide_collision_count())
+	#print("Charge State Collisions: ", enemy.get_slide_collision_count())
 	
 	if enemy.get_slide_collision_count() > 0:
-		print("Transitioning to stunned")
+		#print("Transitioning to stunned")
 		_end_charge(enemy)
 		if enemy.get("stunned_state") and enemy.stunned_state:
 			state_machine.change_state(enemy.stunned_state)
@@ -35,7 +35,7 @@ func physics_process(delta: float) -> void:
 	
 	enemy.velocity = charge_direction * enemy.speed * charge_speed_multiplier
 	charge_timer -= delta
-	enemy.move_and_slide()
+	
 	if charge_timer <= 0:
 		_end_charge(enemy)
 		state_machine.change_state(state_machine.initial_state)

@@ -15,7 +15,6 @@ signal game_paused(paused: bool)
 func _ready() -> void:
 	WaveManager.wave_cleared.connect(_on_wave_cleared)
 	await get_tree().create_timer(wave_delay).timeout
-	start_game()
 
 func on_restart_requested() -> void:
 	#print("Reloading scene...")
@@ -40,7 +39,8 @@ func start_game() -> void:
 	UiManager.refresh(3, 3, 0, 0, 0, null, 0, 0, [])
 	
 	# Start wave 1
-	WaveManager.start_next_wave()
+	#WaveManager.start_next_wave()
+	WaveManager.call_deferred("start_next_wave")
 
 func pause_game(pause: bool) -> void:
 	get_tree().paused = pause

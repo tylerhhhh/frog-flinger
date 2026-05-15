@@ -3,9 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://couhlgnxosayj" path="res://entities/enemies/enemy.tscn" id="1_0m6yp"]
 [ext_resource type="Script" uid="uid://cv5sujko5iloy" path="res://entities/enemies/enemy_bull_frog/enemy_bull_frog.gd" id="2_g2hhq"]
 [ext_resource type="Texture2D" uid="uid://dhl30gkl3ngq0" path="res://entities/enemies/enemy_bull_frog/bull_frog_moving.png" id="2_icn8h"]
-[ext_resource type="Script" uid="uid://bvvv82fs3e63l" path="res://entities/enemies/enemy_bull_frog/bull_frog_chase_state.gd" id="3_cc31s"]
-[ext_resource type="Script" uid="uid://cy3ntchpbbdtx" path="res://entities/enemies/states/charge_state.gd" id="4_hnev4"]
-[ext_resource type="Script" uid="uid://beyobqxt58mva" path="res://entities/enemies/states/stunned_state.gd" id="6_g2hhq"]
+[ext_resource type="Script" uid="uid://bvvv82fs3e63l" path="res://entities/states/enemy_states/bull_frog_chase_state.gd" id="3_cc31s"]
+[ext_resource type="Script" uid="uid://cy3ntchpbbdtx" path="res://entities/states/enemy_states/enemy_charge_state.gd" id="4_hnev4"]
+[ext_resource type="Script" uid="uid://beyobqxt58mva" path="res://entities/states/enemy_states/enemy_stunned_state.gd" id="6_g2hhq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cc31s"]
 atlas = ExtResource("2_icn8h")
@@ -52,8 +52,8 @@ radius = 14.0
 [node name="EnemyBody" unique_id=1915853999 instance=ExtResource("1_0m6yp")]
 script = ExtResource("2_g2hhq")
 speed = 30.0
-health = 2
-knockback_friction = 5.0
+max_health = 2
+friction = 4.5
 
 [node name="Sprite" parent="." index="0" unique_id=1529074714]
 sprite_frames = SubResource("SpriteFrames_x76t5")

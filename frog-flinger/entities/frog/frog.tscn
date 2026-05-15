@@ -5,11 +5,12 @@
 [ext_resource type="Texture2D" uid="uid://dvojhxvx6lpta" path="res://entities/frog/frog_idle_sheet.png" id="3_kij5a"]
 [ext_resource type="Texture2D" uid="uid://dnoxfljti1slu" path="res://entities/frog/frog_moving_sheet.png" id="4_cc7yh"]
 [ext_resource type="Script" uid="uid://u03jn0hrps0y" path="res://systems/state_machine/state_machine.gd" id="5_jtj10"]
-[ext_resource type="Script" uid="uid://cos1yqxwikl2q" path="res://entities/frog/states/idle_state.gd" id="6_rg5n1"]
-[ext_resource type="Script" uid="uid://b8fadedod4dg5" path="res://entities/frog/states/aiming_state.gd" id="7_lmoaf"]
-[ext_resource type="Script" uid="uid://dnekscxm5j3w" path="res://entities/frog/states/moving_state.gd" id="8_iog4a"]
-[ext_resource type="Script" uid="uid://x6vf2rsywkmj" path="res://entities/frog/states/hurt_state.gd" id="9_cc7yh"]
+[ext_resource type="Script" uid="uid://cos1yqxwikl2q" path="res://entities/states/player_states/idle_state.gd" id="6_rg5n1"]
+[ext_resource type="Script" uid="uid://b8fadedod4dg5" path="res://entities/states/player_states/aiming_state.gd" id="7_lmoaf"]
+[ext_resource type="Script" uid="uid://dnekscxm5j3w" path="res://entities/states/player_states/moving_state.gd" id="8_iog4a"]
+[ext_resource type="Script" uid="uid://x6vf2rsywkmj" path="res://entities/states/character_states/hurt_state.gd" id="9_cc7yh"]
 [ext_resource type="Script" uid="uid://cdws3t3acewog" path="res://systems/inventory/inventory.gd" id="10_kij5a"]
+[ext_resource type="Script" uid="uid://bdufhbx4nnyhp" path="res://entities/states/character_states/knockback_state.gd" id="10_t4bgv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r6yo5"]
 atlas = ExtResource("2_cc7yh")
@@ -122,9 +123,16 @@ radius = 16.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_ecp8e"]
 radius = 10.049875
 
-[node name="Frog" type="CharacterBody2D" unique_id=1010511074]
+[node name="Frog" type="CharacterBody2D" unique_id=1010511074 node_paths=PackedStringArray("state_machine", "knockback_state", "hurt_state", "sprite", "invincibility_timer")]
 collision_layer = 2
 script = ExtResource("1_ksxvq")
+base_max_health = 3
+state_machine = NodePath("StateMachine")
+knockback_state = NodePath("StateMachine/Knockback")
+hurt_state = NodePath("StateMachine/Hurt")
+sprite = NodePath("Sprite")
+max_health = 3
+invincibility_timer = NodePath("InvincibilityTimer")
 
 [node name="AimLine" type="Line2D" parent="." unique_id=1379624362]
 width = 2.0
@@ -174,6 +182,9 @@ script = ExtResource("8_iog4a")
 
 [node name="Hurt" type="Node" parent="StateMachine" unique_id=1123381692]
 script = ExtResource("9_cc7yh")
+
+[node name="Knockback" type="Node" parent="StateMachine" unique_id=97516987]
+script = ExtResource("10_t4bgv")
 
 [node name="Inventory" type="Node" parent="." unique_id=1454820069]
 script = ExtResource("10_kij5a")

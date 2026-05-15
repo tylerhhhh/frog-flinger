@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PassiveItemData" format=3 uid="uid://dj052vuw6hp2h"]
+
+[ext_resource type="Texture2D" uid="uid://cefg67s8vhm5c" path="res://systems/items/passive_items/extra_heart.png" id="1_ptnf1"]
+[ext_resource type="Script" uid="uid://da5645p48f2qn" path="res://systems/items/passive_items/passive_item_data.gd" id="2_tm86f"]
+
+[resource]
+script = ExtResource("2_tm86f")
+max_health = 1
+item_name = "Extra Heart"
+icon = ExtResource("1_ptnf1")
+description = "+1 Max Health"
+flavour_text = "Is it human?"
+metadata/_custom_type_script = "uid://da5645p48f2qn"

@@ -9,5 +9,3 @@ func physics_process(delta: float) -> void:
 	
 	var to_player := enemy.global_position.direction_to(player.global_position)
 	enemy.velocity = to_player * enemy.speed
-	enemy.move_and_slide()
-	enemy.flip_sprite()

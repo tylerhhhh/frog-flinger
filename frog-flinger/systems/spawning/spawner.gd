@@ -3,9 +3,11 @@ extends Node2D
 @export var spawn_pool: Array[EnemySpawnData]
 var valid_enemies: Array[EnemySpawnData]
 
-@export var spawn_margin: float = -10
+@export var spawn_margin: float = 16
 @export var arena_size: Vector2 = Vector2(256,256)
 @export var enemy_container: Node2D
+@export var min_spawn_distance: float = 64
+@export var max_spawn_attempts: int = 10
 
 @onready var spawn_timer: Timer = $Timer
 
@@ -25,6 +27,7 @@ func _on_wave_cleared(_wave: int) -> void:
 	spawn_timer.stop()
 
 func _on_spawn_timer_timeout() -> void:
+	#print("Timer: spawning=", WaveManager.spawning, " to_spawn=", WaveManager.enemies_to_spawn)
 	if not WaveManager.spawning:
 		return
 	
@@ -67,6 +70,16 @@ func _spawn_enemy() -> void:
 	enemy_container.add_child(enemy)
 
 func _get_random_spawn_pos() -> Vector2:
+	var frog := get_tree().get_first_node_in_group("player") as Frog
+	var pos : Vector2
+	for i in max_spawn_attempts:
+		pos = _get_raw_random_spawn_pos()
+		if pos.distance_to(frog.global_position) >= min_spawn_distance:
+			return pos
+	# Fall back on last picked pos
+	return pos
+
+func _get_raw_random_spawn_pos() -> Vector2:
 	var side := randi_range(0,3)
 	var pos := Vector2.ZERO
 	
