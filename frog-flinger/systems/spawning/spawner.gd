@@ -3,7 +3,7 @@ extends Node2D
 @export var spawn_pool: Array[EnemySpawnData]
 var valid_enemies: Array[EnemySpawnData]
 
-@export var spawn_margin: float = 50.0
+@export var spawn_margin: float = -10
 @export var arena_size: Vector2 = Vector2(256,256)
 @export var enemy_container: Node2D
 
@@ -63,7 +63,7 @@ func _spawn_enemy() -> void:
 	var enemy := scene.instantiate()
 	
 	enemy.global_position = _get_random_spawn_pos()
-	enemy.global_position = Vector2(128,128)
+	#enemy.global_position = Vector2(128,128)
 	enemy_container.add_child(enemy)
 
 func _get_random_spawn_pos() -> Vector2:
