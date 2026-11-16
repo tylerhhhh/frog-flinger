@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cw6y7ld4as3nv"]
+
+[ext_resource type="Script" uid="uid://dbgpolhsnchwr" path="res://scripts/characters/character_base.gd" id="1_wtrka"]
+[ext_resource type="Script" uid="uid://bfgwxgiobacgg" path="res://scripts/statemachine/state_machine.gd" id="2_np3sr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
+[node name="CharacterBase" type="CharacterBody2D" unique_id=912730929]
+script = ExtResource("1_wtrka")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1511968415]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="StateMachine" type="Node" parent="." unique_id=403944549]
+script = ExtResource("2_np3sr")
+metadata/_custom_type_script = "uid://bfgwxgiobacgg"

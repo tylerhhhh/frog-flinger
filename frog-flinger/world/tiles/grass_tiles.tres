@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" format=3 uid="uid://b1x7lv3fnuad"]
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://b1x7lv3fnuad"]
 
 [ext_resource type="Texture2D" uid="uid://qgri1x2kf3tt" path="res://world/tiles/grass_tiles.png" id="1_udpd3"]
 

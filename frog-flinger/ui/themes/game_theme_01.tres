@@ -1,4 +1,4 @@
-[gd_resource type="Theme" format=3 uid="uid://cw5wojpnrllc7"]
+[gd_resource type="Theme" load_steps=5 format=3 uid="uid://cw5wojpnrllc7"]
 
 [ext_resource type="FontFile" uid="uid://cbsplesd8yna3" path="res://ui/fonts/KiwiSoda.ttf" id="1_rkjp8"]
 
@@ -6,7 +6,7 @@
 color = Color(0, 0, 0, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sbtqg"]
-bg_color = Color(0, 0, 0, 0.5019608)
+bg_color = Color(0, 0, 0, 0.501961)
 corner_detail = 1
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_sbtqg"]
