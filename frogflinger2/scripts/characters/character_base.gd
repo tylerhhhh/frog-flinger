@@ -17,7 +17,7 @@ var invulnerable : bool:
 @export var impact_threshold := 150.0 # impact below this speed deals no damage
 @export var impact_scale := 100.0 # damage per 100 speed above threshold
 
-@export var launch_decay := 0.99 # speed loss per frame while launched
+@export var launch_decay := 0.9 # speed loss per frame while launched
 @export var bounce_damping := 0.8 # speed kept after a bounce
 @export var stop_speed := 20.0 # speed at which to end a launch
 @export var chain_transfer := 0.8 # speed transferred to hit objects
@@ -37,7 +37,6 @@ func _physics_process(delta: float) -> void:
 			move_and_slide()
 		Status.LAUNCHED:
 			_launched_physics(delta)
-			pass
 
 func launch(direction:Vector2, force:float) -> void:
 	if direction == Vector2.ZERO:
@@ -50,10 +49,9 @@ func _launched_physics(delta:float) -> void:
 	velocity *= launch_decay
 	var before := velocity
 	
-	move_and_slide()
+	var col := move_and_collide(velocity*delta)
 	
-	if get_slide_collision_count() > 0: 
-		var col := get_slide_collision(0)
+	if col:
 		velocity = before.bounce(col.get_normal()) * bounce_damping
 		var hit := col.get_collider()
 		
@@ -92,6 +90,9 @@ func start_invulnerability() -> void:
 func deal_damage(target:CharacterBase, amount:int): 
 	if target.invulnerable:
 		return
+	
+	print("Took ", amount, " damage!")
+	
 	target.health = maxi(target.health - amount, 0)
 	if target.health == 0:
 		target.die()
@@ -99,5 +100,3 @@ func deal_damage(target:CharacterBase, amount:int):
 		target.start_invulnerability()
 
 func die() -> void: pass
-
-func on_impact(other:CharacterBase, impact_speed:float) -> void: pass

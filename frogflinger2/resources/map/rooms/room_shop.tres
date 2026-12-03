@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://d0ay2d0jd1wwy"]
+
+[ext_resource type="Script" uid="uid://db7kqi5ebqka0" path="res://resources/map/room_data.gd" id="1_7pryc"]
+[ext_resource type="Texture2D" uid="uid://bwgcqjwfn1yr" path="res://assets/ui/map/map_icon_shop.png" id="1_wsb75"]
+
+[resource]
+script = ExtResource("1_7pryc")
+room_name = "Shop"
+icon = ExtResource("1_wsb75")
+spawn_weight = 2.5
+min_floor = 1
+max_floor = 8
+can_be_consecutive = false
+metadata/_custom_type_script = "uid://db7kqi5ebqka0"

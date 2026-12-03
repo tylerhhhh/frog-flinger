@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bwjunxh0os1ln"]
+
+[ext_resource type="PackedScene" uid="uid://cw6y7ld4as3nv" path="res://scenes/characters/character_base.tscn" id="1_7uws0"]
+[ext_resource type="Script" uid="uid://1sthnejmti4m" path="res://scripts/characters/player/player.gd" id="2_686vu"]
+[ext_resource type="Script" uid="uid://dumic7d88ou7m" path="res://scripts/statemachine/state.gd" id="2_t61fv"]
+[ext_resource type="Texture2D" uid="uid://dspwpcbkn1jqw" path="res://assets/characters/player/frog_idle_sheet.png" id="3_hss88"]
+
+[sub_resource type="Curve" id="Curve_hss88"]
+_data = [Vector2(0, 0.25000006), 0.0, 2.596039, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd3e3"]
+atlas = ExtResource("3_hss88")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6avc5"]
+atlas = ExtResource("3_hss88")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mk55u"]
+atlas = ExtResource("3_hss88")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xuses"]
+atlas = ExtResource("3_hss88")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_np3sr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qd3e3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6avc5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mk55u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xuses")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qm5ft"]
+radius = 14.0
+
+[node name="Player" unique_id=2055000127 instance=ExtResource("1_7uws0")]
+script = ExtResource("2_686vu")
+fling_power = 8.0
+min_drag = 32.0
+max_drag = 256.0
+
+[node name="AimLine" type="Line2D" parent="." index="0" unique_id=278701097]
+visible = false
+width = 4.0
+width_curve = SubResource("Curve_hss88")
+
+[node name="Sprite" parent="." index="1"]
+sprite_frames = SubResource("SpriteFrames_np3sr")
+
+[node name="Collider" parent="." index="2"]
+shape = SubResource("CircleShape2D_qm5ft")
+
+[node name="StateMachine" parent="." index="3" node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("State")
+
+[node name="State" type="Node" parent="StateMachine" index="0" unique_id=1764632881]
+script = ExtResource("2_t61fv")
+metadata/_custom_type_script = "uid://dumic7d88ou7m"

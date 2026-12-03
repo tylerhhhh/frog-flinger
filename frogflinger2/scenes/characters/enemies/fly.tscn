@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://b4keg0uus0551"]
+
+[ext_resource type="PackedScene" uid="uid://cw6y7ld4as3nv" path="res://scenes/characters/character_base.tscn" id="1_eiqf5"]
+[ext_resource type="Script" uid="uid://dg3v1ts8w57en" path="res://scripts/characters/enemies/enemy_base.gd" id="2_f1urb"]
+[ext_resource type="Texture2D" uid="uid://blnajqlbvel1x" path="res://assets/characters/enemies/fly_moving_sheet.png" id="2_q3cwn"]
+[ext_resource type="Script" uid="uid://bbjlp5gfb7esm" path="res://scripts/statemachine/states/enemy_idle_to_chase.gd" id="4_3tbp4"]
+[ext_resource type="Script" uid="uid://dufxijnrpcah1" path="res://scripts/statemachine/states/enemy_simple_chase.gd" id="5_jfnu8"]
+[ext_resource type="Script" uid="uid://btcdsk2qc4lxu" path="res://scripts/statemachine/states/enemy_simple_attack.gd" id="6_jfnu8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pc3d1"]
+atlas = ExtResource("2_q3cwn")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1urb"]
+atlas = ExtResource("2_q3cwn")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tbp4"]
+atlas = ExtResource("2_q3cwn")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfnu8"]
+atlas = ExtResource("2_q3cwn")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_42irl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pc3d1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1urb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3tbp4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jfnu8")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8153q"]
+radius = 9.0
+
+[node name="Fly" unique_id=866882102 instance=ExtResource("1_eiqf5")]
+script = ExtResource("2_f1urb")
+max_health = 1
+
+[node name="Sprite" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_42irl")
+animation = &"idle"
+
+[node name="Collider" parent="." index="1"]
+shape = SubResource("CircleShape2D_8153q")
+
+[node name="StateMachine" parent="." index="2" node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" index="0" unique_id=2077238097 node_paths=PackedStringArray("chase_state")]
+script = ExtResource("4_3tbp4")
+chase_state = NodePath("../Chase")
+metadata/_custom_type_script = "uid://dumic7d88ou7m"
+
+[node name="Chase" type="Node" parent="StateMachine" index="1" unique_id=1186038198 node_paths=PackedStringArray("idle_state", "attack_state")]
+script = ExtResource("5_jfnu8")
+idle_state = NodePath("../Idle")
+attack_state = NodePath("../Attack")
+metadata/_custom_type_script = "uid://dumic7d88ou7m"
+
+[node name="Attack" type="Node" parent="StateMachine" index="2" unique_id=1490530843 node_paths=PackedStringArray("chase_state")]
+script = ExtResource("6_jfnu8")
+chase_state = NodePath("../Chase")
+metadata/_custom_type_script = "uid://dumic7d88ou7m"

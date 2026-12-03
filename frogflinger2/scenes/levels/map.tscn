@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://ql7ft3ji6ekb"]
+
+[ext_resource type="Script" uid="uid://c30ix81u0xbvp" path="res://scripts/map/map_generator.gd" id="1_1j1lv"]
+[ext_resource type="Script" uid="uid://b7qycg36hn4j2" path="res://scripts/map/map.gd" id="1_fpdas"]
+[ext_resource type="Resource" uid="uid://v5pkhjn3frl4" path="res://resources/map/rooms/room_boss.tres" id="3_05abr"]
+[ext_resource type="Resource" uid="uid://bcxkr884rhufq" path="res://resources/map/rooms/room_campfire.tres" id="4_db2vl"]
+[ext_resource type="Resource" uid="uid://bnlvruoweprmm" path="res://resources/map/rooms/room_fight.tres" id="5_xvo3l"]
+[ext_resource type="Resource" uid="uid://d0ay2d0jd1wwy" path="res://resources/map/rooms/room_shop.tres" id="6_sxedr"]
+[ext_resource type="Resource" uid="uid://otrsj5bb618b" path="res://resources/map/rooms/room_start.tres" id="7_s18tt"]
+[ext_resource type="Resource" uid="uid://bh5x6b2p5flun" path="res://resources/map/rooms/room_treasure.tres" id="8_edxlo"]
+[ext_resource type="Script" uid="uid://db7kqi5ebqka0" path="res://resources/map/room_data.gd" id="9_gnus1"]
+
+[sub_resource type="Gradient" id="Gradient_1j1lv"]
+colors = PackedColorArray(0.1882353, 0.31764707, 0.50980395, 1, 0.38039216, 0.827451, 0.8901961, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_g4v7s"]
+gradient = SubResource("Gradient_1j1lv")
+width = 64
+
+[node name="Map" type="Node2D" unique_id=725833130]
+script = ExtResource("1_fpdas")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1675700519]
+
+[node name="Lines" type="Node2D" parent="Visuals" unique_id=1158704712]
+unique_name_in_owner = true
+
+[node name="Rooms" type="Node2D" parent="Visuals" unique_id=2075504958]
+unique_name_in_owner = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1551908809]
+offset = Vector2(320, 180)
+
+[node name="MapGenerator" type="Node" parent="." unique_id=1807265029]
+script = ExtResource("1_1j1lv")
+boss_room_type = ExtResource("3_05abr")
+campfire_room_type = ExtResource("4_db2vl")
+fight_room_type = ExtResource("5_xvo3l")
+shop_room_type = ExtResource("6_sxedr")
+start_room_type = ExtResource("7_s18tt")
+treasure_room_type = ExtResource("8_edxlo")
+random_room_pool = Array[ExtResource("9_gnus1")]([ExtResource("4_db2vl"), ExtResource("5_xvo3l"), ExtResource("6_sxedr")])
+
+[node name="MapBackground" type="CanvasLayer" parent="." unique_id=1430263700]
+layer = -1
+
+[node name="Background" type="TextureRect" parent="MapBackground" unique_id=147841115]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_g4v7s")

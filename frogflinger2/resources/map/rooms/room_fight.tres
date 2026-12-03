@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://bnlvruoweprmm"]
+
+[ext_resource type="Script" uid="uid://db7kqi5ebqka0" path="res://resources/map/room_data.gd" id="1_c6vi6"]
+[ext_resource type="Texture2D" uid="uid://d1i25wtiiqgr6" path="res://assets/ui/map/map_icon_fight.png" id="1_le2lg"]
+
+[resource]
+script = ExtResource("1_c6vi6")
+room_name = "Fight"
+icon = ExtResource("1_le2lg")
+spawn_weight = 10.0
+metadata/_custom_type_script = "uid://db7kqi5ebqka0"

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://oyayoyqb5dg7"]
+
+[ext_resource type="PackedScene" uid="uid://cw6y7ld4as3nv" path="res://scenes/characters/character_base.tscn" id="1_2cuef"]
+[ext_resource type="Script" uid="uid://dumic7d88ou7m" path="res://scripts/statemachine/state.gd" id="2_2cuef"]
+
+[node name="CharacterBase" unique_id=1794961955 instance=ExtResource("1_2cuef")]
+
+[node name="Sprite" parent="." index="0" unique_id=536379131]
+flip_h = true
+
+[node name="StateMachine" parent="." index="2" unique_id=1818884429 node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("State")
+
+[node name="State" type="Node" parent="StateMachine" index="0" unique_id=432711297]
+script = ExtResource("2_2cuef")
+metadata/_custom_type_script = "uid://dumic7d88ou7m"

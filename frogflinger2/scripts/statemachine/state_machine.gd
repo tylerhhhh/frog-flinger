@@ -22,6 +22,9 @@ func physics_update(delta:float) -> void:
 	current_state.physics_update(delta)
 
 func request_transition(state:State) -> void:
+	if state == null:
+		push_warning("Transition requested with no state assigned: " + owner.name)
+		return
 	_pending = state
 
 func _swap(to:State) -> void: 
