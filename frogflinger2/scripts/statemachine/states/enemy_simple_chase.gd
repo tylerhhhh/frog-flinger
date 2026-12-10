@@ -7,6 +7,9 @@ extends State
 @export var idle_state : State
 @export var attack_state : State
 
+func enter() -> void:
+	character.play_animation("moving")
+
 func physics_update(delta:float) -> void:
 	var player := character.get_tree().get_first_node_in_group("player") as CharacterBase
 	if player == null:
@@ -19,7 +22,7 @@ func physics_update(delta:float) -> void:
 		machine.request_transition(idle_state)
 		return
 	
-	if player.status == player.Status.ACTIVE and dist <= attack_range:
+	if not player.is_launched() and dist <= attack_range:
 		machine.request_transition(attack_state)
 		return
 	

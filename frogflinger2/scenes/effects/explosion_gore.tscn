@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bd86ye4o8sosg"]
+
+[ext_resource type="Texture2D" uid="uid://dvkiyj836t2hp" path="res://assets/effects/particles_gore.png" id="1_qko4u"]
+[ext_resource type="Script" uid="uid://b54ww657xtqux" path="res://scripts/effects/cpu_particles_effect.gd" id="2_1qjda"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3pyn2"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_f8vd4"]
+offsets = PackedFloat32Array(0.69753087, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="ExplosionGore" type="CPUParticles2D" unique_id=1238847307]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_3pyn2")
+emitting = false
+texture = ExtResource("1_qko4u")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 64.0
+initial_velocity_max = 128.0
+linear_accel_min = -128.0
+linear_accel_max = -128.0
+color_ramp = SubResource("Gradient_f8vd4")
+anim_offset_max = 1.0
+script = ExtResource("2_1qjda")

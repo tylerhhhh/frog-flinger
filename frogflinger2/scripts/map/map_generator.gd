@@ -9,9 +9,9 @@ const FLOORS := 10
 const MAP_WIDTH := 7
 const PATHS := 6
 
-const FIGHT_ROOM_WEIGHT := 10.0
-const SHOP_ROOM_WEIGHT := 4.0
-const CAMPFIRE_ROOM_WEIGHT := 3.5
+#const FIGHT_ROOM_WEIGHT := 10.0
+#const SHOP_ROOM_WEIGHT := 4.0
+#const CAMPFIRE_ROOM_WEIGHT := 3.5
 
 #var random_room_type_weights = {
 	#Room.Type.FIGHT: 0.0,
@@ -63,7 +63,7 @@ func _generate_initial_grid() -> Array[Array]:
 		
 		for j in MAP_WIDTH:
 			var current_room := Room.new()
-			var offset := Vector2(randf(), randf()) * PLACEMENT_RANDOMNESS
+			var offset := Vector2(rng.randf(), rng.randf()) * PLACEMENT_RANDOMNESS
 			current_room.position = Vector2(j * x_dist, i * -y_dist) + offset
 			current_room.row = i
 			current_room.column = j
@@ -88,7 +88,7 @@ func _get_random_starting_points() -> Array[int]:
 		y_coordinates = []
 	
 		for i in PATHS:
-			var starting_point := randi_range(0, MAP_WIDTH - 1)
+			var starting_point := rng.randi_range(0, MAP_WIDTH - 1)
 			if not y_coordinates.has(starting_point):
 				unique_points += 1
 			
@@ -101,7 +101,7 @@ func _setup_connection(i : int, j : int) -> int:
 	var current_room := map_data[i][j] as Room
 	
 	while not next_room or _would_cross_existing_path(i, j, next_room):
-		var random_j := clampi(randi_range(j - 1, j + 1), 0, MAP_WIDTH - 1)
+		var random_j := clampi(rng.randi_range(j - 1, j + 1), 0, MAP_WIDTH - 1)
 		next_room = map_data[i + 1][random_j]
 	
 	if not current_room.next_rooms.has(next_room):

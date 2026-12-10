@@ -22,13 +22,23 @@ config/icon="res://icon.svg"
 [autoload]
 
 Events="*uid://dcsg1gaxm2dif"
+GameManager="*uid://ctbh3l4q4jfrx"
+Effects="*uid://ko533jx44lc0"
+UiManager="*uid://c4s4cvoijt2g0"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/window_width_override=960
+window/size/window_height_override=540
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[global_group]
+
+shake_camera="Camera to be affected by screen shake."
+effects_container="Container for spawning effects"
 
 [input]
 

@@ -3,61 +3,66 @@
 [ext_resource type="PackedScene" uid="uid://cw6y7ld4as3nv" path="res://scenes/characters/character_base.tscn" id="1_eiqf5"]
 [ext_resource type="Script" uid="uid://dg3v1ts8w57en" path="res://scripts/characters/enemies/enemy_base.gd" id="2_f1urb"]
 [ext_resource type="Texture2D" uid="uid://blnajqlbvel1x" path="res://assets/characters/enemies/fly_moving_sheet.png" id="2_q3cwn"]
+[ext_resource type="PackedScene" uid="uid://bd86ye4o8sosg" path="res://scenes/effects/explosion_gore.tscn" id="3_5y354"]
 [ext_resource type="Script" uid="uid://bbjlp5gfb7esm" path="res://scripts/statemachine/states/enemy_idle_to_chase.gd" id="4_3tbp4"]
 [ext_resource type="Script" uid="uid://dufxijnrpcah1" path="res://scripts/statemachine/states/enemy_simple_chase.gd" id="5_jfnu8"]
 [ext_resource type="Script" uid="uid://btcdsk2qc4lxu" path="res://scripts/statemachine/states/enemy_simple_attack.gd" id="6_jfnu8"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pc3d1"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5y354"]
 atlas = ExtResource("2_q3cwn")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_f1urb"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6bsl"]
 atlas = ExtResource("2_q3cwn")
 region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3tbp4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_sjry2"]
 atlas = ExtResource("2_q3cwn")
 region = Rect2(64, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jfnu8"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogqcn"]
 atlas = ExtResource("2_q3cwn")
 region = Rect2(96, 0, 32, 32)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_42irl"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_qm5ft"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_pc3d1")
+"texture": SubResource("AtlasTexture_5y354")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_f1urb")
+"texture": SubResource("AtlasTexture_h6bsl")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3tbp4")
+"texture": SubResource("AtlasTexture_sjry2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jfnu8")
+"texture": SubResource("AtlasTexture_ogqcn")
 }],
 "loop": 1,
-"name": &"idle",
-"speed": 4.0
+"name": &"moving",
+"speed": 8.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8153q"]
 radius = 9.0
 
 [node name="Fly" unique_id=866882102 instance=ExtResource("1_eiqf5")]
+collision_layer = 2
+collision_mask = 13
 script = ExtResource("2_f1urb")
+death_effect = ExtResource("3_5y354")
 max_health = 1
 
-[node name="Sprite" parent="." index="0"]
-sprite_frames = SubResource("SpriteFrames_42irl")
-animation = &"idle"
+[node name="AnimatedSprite" parent="." index="0" unique_id=821237731]
+sprite_frames = SubResource("SpriteFrames_qm5ft")
+animation = &"moving"
+frame_progress = 0.8692017
 
-[node name="Collider" parent="." index="1"]
+[node name="Collider" parent="." index="1" unique_id=1790865299]
 shape = SubResource("CircleShape2D_8153q")
 
-[node name="StateMachine" parent="." index="2" node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" parent="." index="2" unique_id=957510047 node_paths=PackedStringArray("initial_state")]
 initial_state = NodePath("Idle")
 
 [node name="Idle" type="Node" parent="StateMachine" index="0" unique_id=2077238097 node_paths=PackedStringArray("chase_state")]
@@ -73,5 +78,6 @@ metadata/_custom_type_script = "uid://dumic7d88ou7m"
 
 [node name="Attack" type="Node" parent="StateMachine" index="2" unique_id=1490530843 node_paths=PackedStringArray("chase_state")]
 script = ExtResource("6_jfnu8")
+damage = 1
 chase_state = NodePath("../Chase")
 metadata/_custom_type_script = "uid://dumic7d88ou7m"

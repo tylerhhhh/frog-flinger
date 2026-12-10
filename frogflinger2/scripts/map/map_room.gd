@@ -45,7 +45,7 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 		return
 	
 	room.selected = true
-	animation_player.play("select")
+	animation_player.play("select") #Calls _on_map_room_selected
 
 #Called by animation player when "select" finishes
 func _on_map_room_selected() -> void:

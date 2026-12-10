@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://bcxkr884rhufq"]
 
-[ext_resource type="Script" uid="uid://db7kqi5ebqka0" path="res://resources/map/room_data.gd" id="1_2tacw"]
+[ext_resource type="Script" uid="uid://db7kqi5ebqka0" path="res://scripts/resources/map/room_data.gd" id="1_2tacw"]
 [ext_resource type="Texture2D" uid="uid://cc3a1wqb1a7qk" path="res://assets/ui/map/map_icon_campfire.png" id="1_qkk0t"]
 
 [resource]

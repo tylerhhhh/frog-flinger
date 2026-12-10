@@ -1,18 +1,23 @@
-[gd_scene load_steps=4 format=3 uid="uid://cw6y7ld4as3nv"]
+[gd_scene format=3 uid="uid://cw6y7ld4as3nv"]
 
 [ext_resource type="Script" uid="uid://dbgpolhsnchwr" path="res://scripts/characters/character_base.gd" id="1_wtrka"]
 [ext_resource type="Script" uid="uid://bfgwxgiobacgg" path="res://scripts/statemachine/state_machine.gd" id="2_np3sr"]
+[ext_resource type="Script" uid="uid://dix2axyjwwuwq" path="res://scripts/statemachine/states/shared/character_launched.gd" id="3_qm5ft"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_np3sr"]
-
-[node name="CharacterBase" type="CharacterBody2D"]
+[node name="CharacterBase" type="CharacterBody2D" unique_id=1032490774 node_paths=PackedStringArray("animated_sprite")]
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("1_wtrka")
+animated_sprite = NodePath("AnimatedSprite")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource("SpriteFrames_np3sr")
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=821237731]
 
-[node name="Collider" type="CollisionShape2D" parent="."]
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1790865299]
 
-[node name="StateMachine" type="Node" parent="."]
+[node name="StateMachine" type="Node" parent="." unique_id=957510047]
 script = ExtResource("2_np3sr")
 metadata/_custom_type_script = "uid://bfgwxgiobacgg"
+
+[node name="Launched" type="Node" parent="StateMachine" unique_id=360885349]
+script = ExtResource("3_qm5ft")
+metadata/_custom_type_script = "uid://dix2axyjwwuwq"

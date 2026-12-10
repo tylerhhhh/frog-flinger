@@ -13,15 +13,29 @@ const MAP_LINE = preload("res://scenes/map/map_line.tscn")
 @onready var camera : Camera2D = $Camera2D
 
 var map_data : Array[Array]
-var floors_climbed : int
-var last_room : Room
+#var floors_climbed : int
+#var last_room : Room
 var camera_edge_y : float
 
 func _ready() -> void:
+	GameManager.run_started.connect(_on_run_started)
+
+func _on_run_started():
+	# Clear children - remove first due to delay in queue_free()
+	for child in lines.get_children():
+		lines.remove_child(child)
+		child.queue_free()
+	for child in rooms.get_children():
+		rooms.remove_child(child)
+		child.queue_free()
+	
 	generate_new_map()
 	unlock_floor(0)
 
 func _input(event: InputEvent) -> void:
+	if not camera.enabled:
+		return
+	
 	if event.is_action_pressed("scroll_up"):
 		camera.position.y -= SCROLL_SPEED
 	elif event.is_action_pressed("scroll_down"):
@@ -30,7 +44,7 @@ func _input(event: InputEvent) -> void:
 	camera.position.y = clamp(camera.position.y, -camera_edge_y, 0)
 
 func generate_new_map() -> void:
-	floors_climbed = 0
+	#floors_climbed = 0
 	map_data = map_generator.generate_map()
 	camera_edge_y = map_generator.y_dist * (map_generator.FLOORS - 1)
 	create_map()
@@ -56,7 +70,7 @@ func _spawn_room(room : Room) -> void:
 	new_map_room.selected.connect(_on_map_room_selected)
 	_connect_lines(room)
 	
-	if room.selected and room.row < floors_climbed:
+	if room.selected and room.row < GameManager.floors_climbed:
 		new_map_room.show_selected()
 
 func _connect_lines(room : Room) -> void:
@@ -84,24 +98,24 @@ func _on_map_room_selected(room : Room) -> void:
 		if map_room.room.row == room.row:
 			map_room.available = false
 	
-	last_room = room
-	floors_climbed += 1
-	Events.map_exited.emit(room)
+	#last_room = room
+	#floors_climbed += 1
+	GameManager.on_room_selected(room)
 
-func unlock_floor(floor : int = floors_climbed) -> void:
+func unlock_floor(floor : int) -> void:
 	for map_room : MapRoom in rooms.get_children():
 		if map_room.room.row == floor:
 			map_room.available = true
 
 func unlock_next_rooms() -> void:
 	for map_room : MapRoom in rooms.get_children():
-		if last_room.next_rooms.has(map_room.room):
+		if GameManager.last_room.next_rooms.has(map_room.room):
 			map_room.available = true
 
 func show_map() -> void:
-	show()
+	#show()
 	camera.enabled = true
 
 func hide_map() -> void:
-	hide()
+	#hide()
 	camera.enabled = false

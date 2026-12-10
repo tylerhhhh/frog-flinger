@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SpawnPool" format=3 uid="uid://btpbuef7r0sya"]
+
+[ext_resource type="Script" uid="uid://veb8bcp1sbfh" path="res://scripts/resources/spawning/spawn_entry.gd" id="1_yempr"]
+[ext_resource type="Script" uid="uid://bvamrfex65wm1" path="res://scripts/resources/spawning/spawn_pool.gd" id="2_gh1di"]
+[ext_resource type="PackedScene" uid="uid://b4keg0uus0551" path="res://scenes/characters/enemies/fly.tscn" id="2_j7xfh"]
+
+[sub_resource type="Resource" id="Resource_j7xfh"]
+script = ExtResource("1_yempr")
+enemy_scene = ExtResource("2_j7xfh")
+weight = 1.0
+metadata/_custom_type_script = "uid://veb8bcp1sbfh"
+
+[resource]
+script = ExtResource("2_gh1di")
+entries = Array[ExtResource("1_yempr")]([SubResource("Resource_j7xfh")])
+metadata/_custom_type_script = "uid://bvamrfex65wm1"
