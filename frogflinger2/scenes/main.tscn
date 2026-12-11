@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://btpc6vvs4rmxr"]
 
 [ext_resource type="Script" uid="uid://hk5nlb1pfrwe" path="res://scripts/levels/main.gd" id="1_y0acb"]
-[ext_resource type="PackedScene" uid="uid://ql7ft3ji6ekb" path="res://scenes/levels/map.tscn" id="3_j4d2a"]
+[ext_resource type="PackedScene" uid="uid://ql7ft3ji6ekb" path="res://scenes/map/map.tscn" id="3_j4d2a"]
 
 [node name="Main" type="Control" unique_id=1921102191 node_paths=PackedStringArray("level_vp_container", "level_vp", "map_vp_container", "map")]
 layout_mode = 3

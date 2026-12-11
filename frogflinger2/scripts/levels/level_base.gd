@@ -1,13 +1,13 @@
 class_name LevelBase
 extends Node2D
 
-signal room_cleared
+signal level_complete
 
-var room : Room
+var level : Level
 @export var player : Player
 
 func _ready() -> void:
 	pass
 
-func setup(p_room : Room) -> void:
-	room = p_room
+func setup(p_level : Level) -> void:
+	level = p_level

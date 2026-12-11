@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://bnlvruoweprmm"]
+
+[ext_resource type="Texture2D" uid="uid://d1i25wtiiqgr6" path="res://assets/ui/map/map_icon_fight.png" id="1_vo5ui"]
+[ext_resource type="PackedScene" uid="uid://03rmppyisd4o" path="res://scenes/levels/fight_level.tscn" id="2_inia2"]
+[ext_resource type="Script" uid="uid://db7kqi5ebqka0" path="res://scripts/resources/map/level_data.gd" id="3_7qrg7"]
+
+[resource]
+script = ExtResource("3_7qrg7")
+icon = ExtResource("1_vo5ui")
+level_scene = ExtResource("2_inia2")
+spawn_weight = 10.0
+metadata/_custom_type_script = "uid://db7kqi5ebqka0"

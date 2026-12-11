@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://d3qlf4xvtfr2l"]
+
+[ext_resource type="Script" uid="uid://dsef406xi1hja" path="res://scripts/components/healthcomponent/health_component.gd" id="1_6nsna"]
+[ext_resource type="Script" uid="uid://co11b7oejc5fu" path="res://scripts/components/healthcomponent/health_bar.gd" id="2_e2b03"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fisrj"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_54se0"]
+bg_color = Color(3.272891e-06, 0.72793543, 0.075644635, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[node name="HealthComponent" type="Node2D" unique_id=395717824]
+script = ExtResource("1_6nsna")
+
+[node name="HealthBar" type="Node2D" parent="." unique_id=982848708]
+script = ExtResource("2_e2b03")
+
+[node name="ProgressBar" type="ProgressBar" parent="HealthBar" unique_id=1777454594]
+custom_minimum_size = Vector2(32, 4)
+offset_left = -16.0
+offset_top = -2.0
+offset_right = 16.0
+offset_bottom = 2.0
+theme_override_styles/background = SubResource("StyleBoxFlat_fisrj")
+theme_override_styles/fill = SubResource("StyleBoxFlat_54se0")
+value = 100.0
+show_percentage = false

@@ -8,13 +8,13 @@ signal all_waves_clear
 
 var total_waves : int = 3
 var current_wave : int = 0
-var room_row : int = 0
+var level_row : int = 0
 
 func start_wave_manager(waves : int, row : int):
 	spawner.all_enemies_defeated.connect(_on_wave_completed)
 	
 	total_waves = waves
-	room_row = row
+	level_row = row
 	
 	start_current_wave()
 

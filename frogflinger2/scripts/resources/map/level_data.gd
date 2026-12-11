@@ -1,7 +1,7 @@
-class_name RoomData
+class_name LevelData
 extends Resource
 
-@export var room_name : String = "Room"
+@export var level_name : String = "Level"
 @export var icon : Texture2D
 @export var icon_scale : Vector2 = Vector2.ONE
 @export var level_scene : PackedScene #Base scene for this room type

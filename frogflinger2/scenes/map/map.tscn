@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://c30ix81u0xbvp" path="res://scripts/map/map_generator.gd" id="1_1j1lv"]
 [ext_resource type="Script" uid="uid://b7qycg36hn4j2" path="res://scripts/map/map.gd" id="1_fpdas"]
 [ext_resource type="Texture2D" uid="uid://drst0au55n5ni" path="res://assets/world/level_border_01.png" id="2_db2vl"]
-[ext_resource type="Resource" uid="uid://v5pkhjn3frl4" path="res://scripts/resources/map/rooms/room_boss.tres" id="3_05abr"]
-[ext_resource type="Resource" uid="uid://bcxkr884rhufq" path="res://scripts/resources/map/rooms/room_campfire.tres" id="4_db2vl"]
-[ext_resource type="Resource" uid="uid://bnlvruoweprmm" path="res://scripts/resources/map/rooms/room_fight.tres" id="5_xvo3l"]
-[ext_resource type="Resource" uid="uid://d0ay2d0jd1wwy" path="res://scripts/resources/map/rooms/room_shop.tres" id="6_sxedr"]
-[ext_resource type="Resource" uid="uid://otrsj5bb618b" path="res://scripts/resources/map/rooms/room_start.tres" id="7_s18tt"]
-[ext_resource type="Resource" uid="uid://bh5x6b2p5flun" path="res://scripts/resources/map/rooms/room_treasure.tres" id="8_edxlo"]
-[ext_resource type="Script" uid="uid://db7kqi5ebqka0" path="res://scripts/resources/map/room_data.gd" id="9_gnus1"]
+[ext_resource type="Resource" uid="uid://v5pkhjn3frl4" path="res://scripts/resources/map/levels/level_boss.tres" id="3_05abr"]
+[ext_resource type="Resource" uid="uid://bcxkr884rhufq" path="res://scripts/resources/map/levels/level_campfire.tres" id="4_db2vl"]
+[ext_resource type="Resource" uid="uid://bnlvruoweprmm" path="res://scripts/resources/map/levels/level_fight.tres" id="5_xvo3l"]
+[ext_resource type="Resource" uid="uid://d0ay2d0jd1wwy" path="res://scripts/resources/map/levels/level_shop.tres" id="6_sxedr"]
+[ext_resource type="Resource" uid="uid://otrsj5bb618b" path="res://scripts/resources/map/levels/level_start.tres" id="7_s18tt"]
+[ext_resource type="Resource" uid="uid://bh5x6b2p5flun" path="res://scripts/resources/map/levels/level_treasure.tres" id="8_edxlo"]
+[ext_resource type="Script" uid="uid://db7kqi5ebqka0" path="res://scripts/resources/map/level_data.gd" id="9_gnus1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_db2vl"]
 texture = ExtResource("2_db2vl")
@@ -39,7 +39,7 @@ script = ExtResource("1_fpdas")
 [node name="Lines" type="Node2D" parent="Visuals" unique_id=1158704712]
 unique_name_in_owner = true
 
-[node name="Rooms" type="Node2D" parent="Visuals" unique_id=2075504958]
+[node name="Levels" type="Node2D" parent="Visuals" unique_id=2075504958]
 unique_name_in_owner = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1551908809]
@@ -57,13 +57,13 @@ tile_set = SubResource("TileSet_xvo3l")
 
 [node name="MapGenerator" type="Node" parent="." unique_id=1807265029]
 script = ExtResource("1_1j1lv")
-boss_room_type = ExtResource("3_05abr")
-campfire_room_type = ExtResource("4_db2vl")
-fight_room_type = ExtResource("5_xvo3l")
-shop_room_type = ExtResource("6_sxedr")
-start_room_type = ExtResource("7_s18tt")
-treasure_room_type = ExtResource("8_edxlo")
-random_room_pool = Array[ExtResource("9_gnus1")]([ExtResource("4_db2vl"), ExtResource("5_xvo3l"), ExtResource("6_sxedr")])
+boss_level_type = ExtResource("3_05abr")
+campfire_level_type = ExtResource("4_db2vl")
+fight_level_type = ExtResource("5_xvo3l")
+shop_level_type = ExtResource("6_sxedr")
+start_level_type = ExtResource("7_s18tt")
+treasure_level_type = ExtResource("8_edxlo")
+random_level_pool = Array[ExtResource("9_gnus1")]([ExtResource("4_db2vl"), ExtResource("5_xvo3l"), ExtResource("6_sxedr"), ExtResource("8_edxlo")])
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1430263700]
 layer = -1

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://bh5x6b2p5flun"]
+
+[ext_resource type="Texture2D" uid="uid://bjm4mtnhqxmae" path="res://assets/ui/map/map_icon_treasure.png" id="1_1of2e"]
+[ext_resource type="PackedScene" uid="uid://dd0bci1jmdf25" path="res://scenes/levels/treasure_level.tscn" id="2_3wyof"]
+[ext_resource type="Script" uid="uid://db7kqi5ebqka0" path="res://scripts/resources/map/level_data.gd" id="3_m3tmp"]
+
+[resource]
+script = ExtResource("3_m3tmp")
+icon = ExtResource("1_1of2e")
+level_scene = ExtResource("2_3wyof")
+spawn_weight = 0.0
+max_floor = 0
+can_be_consecutive = false
+metadata/_custom_type_script = "uid://db7kqi5ebqka0"

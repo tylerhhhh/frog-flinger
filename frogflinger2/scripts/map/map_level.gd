@@ -1,7 +1,7 @@
-class_name MapRoom
+class_name MapLevel
 extends Area2D
 
-signal selected(room : Room)
+signal selected(level : Level)
 
 #const ICONS := {
 	#Room.Type.NOT_ASSIGNED : [null, Vector2.ONE],
@@ -18,24 +18,24 @@ signal selected(room : Room)
 @onready var animation_player : AnimationPlayer = $AnimationPlayer
 
 var available := false : set = set_available
-var room : Room : set = set_room
+var level : Level : set = set_level
 
 func set_available(new_value : bool) -> void:
 	available = new_value
 	if available:
 		animation_player.play("highlight")
-	elif not room.selected:
+	elif not level.selected:
 		animation_player.play("RESET")
 
-func set_room(new_data : Room) -> void:
-	room = new_data
-	position = room.position
+func set_level(new_data : Level) -> void:
+	level = new_data
+	position = level.position
 	complete_marker.rotation_degrees = randi_range(0, 360)
 	#sprite.texture = ICONS[room.type][0]
 	#sprite.scale = ICONS[room.type][1]
-	if room.type:
-		sprite.texture = room.type.icon
-		sprite.scale = room.type.icon_scale
+	if level.type:
+		sprite.texture = level.type.icon
+		sprite.scale = level.type.icon_scale
 
 func show_selected() -> void:
 	complete_marker.modulate = Color.WHITE
@@ -44,9 +44,9 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if not available or not event.is_action_pressed("fling"):
 		return
 	
-	room.selected = true
+	level.selected = true
 	animation_player.play("select") #Calls _on_map_room_selected
 
 #Called by animation player when "select" finishes
 func _on_map_room_selected() -> void:
-	selected.emit(room)
+	selected.emit(level)

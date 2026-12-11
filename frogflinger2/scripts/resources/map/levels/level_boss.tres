@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://v5pkhjn3frl4"]
 
-[ext_resource type="Script" uid="uid://db7kqi5ebqka0" path="res://scripts/resources/map/room_data.gd" id="1_0f3te"]
+[ext_resource type="Script" uid="uid://db7kqi5ebqka0" path="res://scripts/resources/map/level_data.gd" id="1_0f3te"]
 [ext_resource type="Texture2D" uid="uid://d3rl4niydh5d4" path="res://assets/ui/map/map_icon_boss.png" id="1_rab1v"]
 
 [resource]

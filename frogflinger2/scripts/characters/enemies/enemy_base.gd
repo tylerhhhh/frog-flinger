@@ -14,6 +14,6 @@ func die() -> void:
 	if effects_container:
 		Effects.spawn_effect(death_effect, global_position, effects_container)
 	
-	queue_free() #Add gore later
+	queue_free()
 	
 	died.emit()

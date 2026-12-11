@@ -1,0 +1,73 @@
+[gd_scene format=4 uid="uid://dd0bci1jmdf25"]
+
+[ext_resource type="PackedScene" uid="uid://d2k43cgd8bryt" path="res://scenes/level_base.tscn" id="1_hanfl"]
+[ext_resource type="Script" uid="uid://bi4rssejvd8l5" path="res://scripts/levels/treasure_level.gd" id="2_62lop"]
+[ext_resource type="TileSet" uid="uid://ce7l5brrcsxce" path="res://assets/world/grass_tileset.tres" id="3_hdfm3"]
+[ext_resource type="TileSet" uid="uid://cte6p6tchk713" path="res://assets/world/border_tileset_01.tres" id="4_hdfm3"]
+[ext_resource type="PackedScene" uid="uid://bc63arhjt4trj" path="res://scenes/objects/treasure_chest.tscn" id="5_5dd2f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5dd2f"]
+size = Vector2(384, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rofdi"]
+size = Vector2(384, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uahws"]
+size = Vector2(16, 352)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j2ti3"]
+size = Vector2(16, 352)
+
+[node name="TreasureLevel" unique_id=24121110 node_paths=PackedStringArray("chest", "player") instance=ExtResource("1_hanfl")]
+script = ExtResource("2_62lop")
+gold_reward = 5
+chest = NodePath("TreasureChest")
+player = NodePath("Player")
+
+[node name="Ground" parent="World" parent_id_path=PackedInt32Array(307732286) index="0" unique_id=1691350610]
+tile_set = ExtResource("3_hdfm3")
+
+[node name="Flowers" parent="World" parent_id_path=PackedInt32Array(307732286) index="1" unique_id=1783225125]
+tile_set = ExtResource("3_hdfm3")
+
+[node name="Border" parent="World" parent_id_path=PackedInt32Array(307732286) index="2" unique_id=1131198723]
+tile_map_data = PackedByteArray("AAAAAAoAAAADAAAAAAABAAoAAAADAAAAAAACAAoAAAADAAAAAAADAAoAAAADAAAAAAAEAAoAAAAAAAIAAAAFAAoAAAABAAIAAAAGAAoAAAABAAIAAAAHAAoAAAABAAIAAAAIAAoAAAABAAIAAAAJAAoAAAABAAIAAAAKAAoAAAABAAIAAAALAAoAAAABAAIAAAAMAAoAAAABAAIAAAANAAoAAAABAAIAAAAOAAoAAAABAAIAAAAPAAoAAAACAAIAAAAQAAoAAAADAAAAAAARAAoAAAADAAAAAAASAAoAAAADAAAAAAATAAoAAAADAAAAAAATAAAAAAADAAAAAAATAAIAAAADAAAAAAATAAMAAAADAAAAAAATAAQAAAADAAAAAAATAAUAAAADAAAAAAATAAYAAAADAAAAAAATAAcAAAADAAAAAAATAAgAAAADAAAAAAAAAAAAAAADAAAAAAACAAAAAAADAAAAAAADAAAAAAADAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAAKAAAAAAABAAAAAAALAAAAAAABAAAAAAAMAAAAAAABAAAAAAANAAAAAAABAAAAAAAOAAAAAAABAAAAAAAPAAAAAAACAAAAAAAQAAAAAAADAAAAAAARAAAAAAADAAAAAAASAAAAAAADAAAAAAAAAAIAAAADAAAAAAAAAAMAAAADAAAAAAAAAAQAAAADAAAAAAAAAAUAAAADAAAAAAAAAAYAAAADAAAAAAAAAAcAAAADAAAAAAAAAAgAAAADAAAAAAABAAAAAAADAAAAAAATAAEAAAADAAAAAAATAAkAAAADAAAAAAAAAAkAAAADAAAAAAAAAAEAAAADAAAAAAAEAAEAAAAAAAEAAAAEAAIAAAAAAAEAAAAEAAMAAAAAAAEAAAAEAAQAAAAAAAEAAAAEAAUAAAAAAAEAAAAEAAYAAAAAAAEAAAAEAAcAAAAAAAEAAAAEAAgAAAAAAAEAAAAEAAkAAAAAAAEAAAAPAAEAAAACAAEAAAAPAAIAAAACAAEAAAAPAAMAAAACAAEAAAAPAAQAAAACAAEAAAAPAAUAAAACAAEAAAAPAAYAAAACAAEAAAAPAAcAAAACAAEAAAAPAAgAAAACAAEAAAAPAAkAAAACAAEAAAAQAAEAAAADAAAAAAAQAAIAAAADAAAAAAAQAAMAAAADAAAAAAAQAAQAAAADAAAAAAAQAAUAAAADAAAAAAAQAAYAAAADAAAAAAAQAAcAAAADAAAAAAAQAAgAAAADAAAAAAAQAAkAAAADAAAAAAARAAEAAAADAAAAAAARAAIAAAADAAAAAAARAAMAAAADAAAAAAARAAQAAAADAAAAAAARAAUAAAADAAAAAAARAAYAAAADAAAAAAARAAcAAAADAAAAAAARAAgAAAADAAAAAAARAAkAAAADAAAAAAASAAEAAAADAAAAAAASAAIAAAADAAAAAAASAAMAAAADAAAAAAASAAQAAAADAAAAAAASAAUAAAADAAAAAAASAAYAAAADAAAAAAASAAcAAAADAAAAAAASAAgAAAADAAAAAAASAAkAAAADAAAAAAABAAEAAAADAAAAAAABAAIAAAADAAAAAAABAAMAAAADAAAAAAABAAQAAAADAAAAAAABAAUAAAADAAAAAAABAAYAAAADAAAAAAABAAcAAAADAAAAAAABAAgAAAADAAAAAAABAAkAAAADAAAAAAACAAEAAAADAAAAAAACAAIAAAADAAAAAAACAAMAAAADAAAAAAACAAQAAAADAAAAAAACAAUAAAADAAAAAAACAAYAAAADAAAAAAACAAcAAAADAAAAAAACAAgAAAADAAAAAAACAAkAAAADAAAAAAADAAEAAAADAAAAAAADAAIAAAADAAAAAAADAAMAAAADAAAAAAADAAQAAAADAAAAAAADAAUAAAADAAAAAAADAAYAAAADAAAAAAADAAcAAAADAAAAAAADAAgAAAADAAAAAAADAAkAAAADAAAAAAA=")
+tile_set = ExtResource("4_hdfm3")
+
+[node name="NorthWall" type="StaticBody2D" parent="World/Colliders" parent_id_path=PackedInt32Array(1134656794) index="0" unique_id=674570817]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Colliders/NorthWall" index="0" unique_id=1500651799]
+position = Vector2(320, 8)
+shape = SubResource("RectangleShape2D_5dd2f")
+
+[node name="SouthWall" type="StaticBody2D" parent="World/Colliders" parent_id_path=PackedInt32Array(1134656794) index="1" unique_id=564735395]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Colliders/SouthWall" index="0" unique_id=333649292]
+position = Vector2(320, 344)
+shape = SubResource("RectangleShape2D_rofdi")
+
+[node name="WestWall" type="StaticBody2D" parent="World/Colliders" parent_id_path=PackedInt32Array(1134656794) index="2" unique_id=841817089]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Colliders/WestWall" index="0" unique_id=691136325]
+position = Vector2(136, 176)
+shape = SubResource("RectangleShape2D_uahws")
+
+[node name="EastWall" type="StaticBody2D" parent="World/Colliders" parent_id_path=PackedInt32Array(1134656794) index="3" unique_id=1364298642]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Colliders/EastWall" index="0" unique_id=126011415]
+position = Vector2(504, 176)
+shape = SubResource("RectangleShape2D_j2ti3")
+
+[node name="Player" parent="." index="2" unique_id=2055000127]
+position = Vector2(320, 256)
+
+[node name="TreasureChest" parent="." index="4" unique_id=1728792275 instance=ExtResource("5_5dd2f")]
+position = Vector2(320, 96)

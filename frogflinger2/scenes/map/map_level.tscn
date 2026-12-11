@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dtuyn8hsrv1cc"]
 
-[ext_resource type="Script" uid="uid://b3hwbu1f0n8sx" path="res://scripts/map/map_room.gd" id="1_gyfd6"]
-[ext_resource type="Texture2D" uid="uid://d1i25wtiiqgr6" path="res://assets/ui/map/map_icon_fight.png" id="1_hwhxx"]
+[ext_resource type="Script" uid="uid://b3hwbu1f0n8sx" path="res://scripts/map/map_level.gd" id="1_5o8tp"]
+[ext_resource type="Texture2D" uid="uid://d1i25wtiiqgr6" path="res://assets/ui/map/map_icon_fight.png" id="2_qjaml"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0l83k"]
 radius = 12.0
@@ -91,12 +91,12 @@ _data = {
 [node name="MapRoom" type="Area2D" unique_id=1191910126]
 collision_layer = 16
 collision_mask = 0
-script = ExtResource("1_gyfd6")
+script = ExtResource("1_5o8tp")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=2076249432]
 
 [node name="Sprite" type="Sprite2D" parent="Visuals" unique_id=1815838934]
-texture = ExtResource("1_hwhxx")
+texture = ExtResource("2_qjaml")
 offset = Vector2(0.145, 0)
 
 [node name="CompleteMarker" type="Line2D" parent="Visuals" unique_id=459375036]

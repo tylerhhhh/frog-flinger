@@ -7,7 +7,7 @@ extends LevelBase
 func _ready() -> void:
 	super._ready()
 	wavemanager.all_waves_clear.connect(_on_all_waves_clear)
-	wavemanager.start_wave_manager(3, room.row)
+	wavemanager.start_wave_manager(3, level.row)
 
 func _on_all_waves_clear():
-	room_cleared.emit()
+	level_complete.emit()

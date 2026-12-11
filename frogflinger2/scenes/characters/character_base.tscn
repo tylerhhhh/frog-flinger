@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dbgpolhsnchwr" path="res://scripts/characters/character_base.gd" id="1_wtrka"]
 [ext_resource type="Script" uid="uid://bfgwxgiobacgg" path="res://scripts/statemachine/state_machine.gd" id="2_np3sr"]
 [ext_resource type="Script" uid="uid://dix2axyjwwuwq" path="res://scripts/statemachine/states/shared/character_launched.gd" id="3_qm5ft"]
+[ext_resource type="PackedScene" uid="uid://d3qlf4xvtfr2l" path="res://scenes/ui/health_component.tscn" id="4_rpncm"]
 
 [node name="CharacterBase" type="CharacterBody2D" unique_id=1032490774 node_paths=PackedStringArray("animated_sprite")]
 collision_layer = 0
@@ -21,3 +22,5 @@ metadata/_custom_type_script = "uid://bfgwxgiobacgg"
 [node name="Launched" type="Node" parent="StateMachine" unique_id=360885349]
 script = ExtResource("3_qm5ft")
 metadata/_custom_type_script = "uid://dix2axyjwwuwq"
+
+[node name="HealthComponent" parent="." unique_id=395717824 instance=ExtResource("4_rpncm")]

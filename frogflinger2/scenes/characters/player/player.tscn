@@ -148,3 +148,7 @@ script = ExtResource("4_qd3e3")
 
 [node name="Aiming" type="Node" parent="StateMachine" index="2" unique_id=1853534203]
 script = ExtResource("5_6avc5")
+
+[node name="HealthComponent" parent="." index="4" unique_id=395717824]
+position = Vector2(0, 18)
+max_health = 30

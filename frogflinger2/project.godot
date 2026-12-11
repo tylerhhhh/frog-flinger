@@ -25,6 +25,7 @@ Events="*uid://dcsg1gaxm2dif"
 GameManager="*uid://ctbh3l4q4jfrx"
 Effects="*uid://ko533jx44lc0"
 UiManager="*uid://c4s4cvoijt2g0"
+LevelManager="*uid://7ajpjep5sdwi"
 
 [display]
 

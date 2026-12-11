@@ -3,12 +3,12 @@ class_name Map
 extends Node2D
 
 const SCROLL_SPEED := 15
-const MAP_ROOM = preload("res://scenes/map/map_room.tscn")
+const MAP_LEVEL = preload("res://scenes/map/map_level.tscn")
 const MAP_LINE = preload("res://scenes/map/map_line.tscn")
 
 @onready var map_generator : MapGenerator = $MapGenerator
 @onready var lines : Node2D = %Lines
-@onready var rooms : Node2D = %Rooms
+@onready var levels : Node2D = %Levels
 @onready var visuals : Node2D = $Visuals
 @onready var camera : Camera2D = $Camera2D
 
@@ -25,8 +25,8 @@ func _on_run_started():
 	for child in lines.get_children():
 		lines.remove_child(child)
 		child.queue_free()
-	for child in rooms.get_children():
-		rooms.remove_child(child)
+	for child in levels.get_children():
+		levels.remove_child(child)
 		child.queue_free()
 	
 	generate_new_map()
@@ -51,35 +51,35 @@ func generate_new_map() -> void:
 
 func create_map() -> void:
 	for current_floor : Array in map_data:
-		for room : Room in current_floor:
-			if room.next_rooms.size() > 0:
-				_spawn_room(room)
+		for level : Level in current_floor:
+			if level.next_levels.size() > 0:
+				_spawn_level(level)
 	
 	#Handle boss room
 	var middle := floori(map_generator.MAP_WIDTH * .5)
-	_spawn_room(map_data[map_generator.FLOORS - 1][middle])
+	_spawn_level(map_data[map_generator.FLOORS - 1][middle])
 	
 	var map_width_pixels := map_generator.x_dist * (map_generator.MAP_WIDTH - 1)
 	visuals.position.x = (get_viewport_rect().size.x - map_width_pixels) / 2
 	visuals.position.y = get_viewport_rect().size.y / 2
 
-func _spawn_room(room : Room) -> void:
-	var new_map_room := MAP_ROOM.instantiate() as MapRoom
-	rooms.add_child(new_map_room)
-	new_map_room.room = room
-	new_map_room.selected.connect(_on_map_room_selected)
-	_connect_lines(room)
+func _spawn_level(level : Level) -> void:
+	var new_map_level := MAP_LEVEL.instantiate() as MapLevel
+	levels.add_child(new_map_level)
+	new_map_level.level = level
+	new_map_level.selected.connect(_on_map_level_selected)
+	_connect_lines(level)
 	
-	if room.selected and room.row < GameManager.floors_climbed:
-		new_map_room.show_selected()
+	if level.selected and level.row < GameManager.floors_climbed:
+		new_map_level.show_selected()
 
-func _connect_lines(room : Room) -> void:
-	if room.next_rooms.is_empty():
+func _connect_lines(level : Level) -> void:
+	if level.next_levels.is_empty():
 		return
 	
-	for next : Room in room.next_rooms:
+	for next : Level in level.next_levels:
 		var new_map_line := MAP_LINE.instantiate() as Line2D
-		var middle_point := (next.position + room.position) / 2
+		var middle_point := (next.position + level.position) / 2
 		middle_point.x = randf_range(
 			middle_point.x - map_generator.PLACEMENT_RANDOMNESS,
 			middle_point.x + map_generator.PLACEMENT_RANDOMNESS
@@ -88,29 +88,30 @@ func _connect_lines(room : Room) -> void:
 			middle_point.y - map_generator.PLACEMENT_RANDOMNESS,
 			middle_point.y + map_generator.PLACEMENT_RANDOMNESS
 			)
-		new_map_line.add_point(room.position)
+		new_map_line.add_point(level.position)
 		new_map_line.add_point(middle_point)
 		new_map_line.add_point(next.position)
 		lines.add_child(new_map_line)
 
-func _on_map_room_selected(room : Room) -> void:
-	for map_room : MapRoom in rooms.get_children():
-		if map_room.room.row == room.row:
-			map_room.available = false
+func _on_map_level_selected(level : Level) -> void:
+	for map_level : MapLevel in levels.get_children():
+		if map_level.level.row == level.row:
+			map_level.available = false
 	
 	#last_room = room
 	#floors_climbed += 1
-	GameManager.on_room_selected(room)
+	GameManager.on_level_selected(level)
 
+@warning_ignore("shadowed_global_identifier")
 func unlock_floor(floor : int) -> void:
-	for map_room : MapRoom in rooms.get_children():
-		if map_room.room.row == floor:
-			map_room.available = true
+	for map_level : MapLevel in levels.get_children():
+		if map_level.level.row == floor:
+			map_level.available = true
 
-func unlock_next_rooms() -> void:
-	for map_room : MapRoom in rooms.get_children():
-		if GameManager.last_room.next_rooms.has(map_room.room):
-			map_room.available = true
+func unlock_next_levels() -> void:
+	for map_level : MapLevel in levels.get_children():
+		if GameManager.last_level.next_levels.has(map_level.level):
+			map_level.available = true
 
 func show_map() -> void:
 	#show()

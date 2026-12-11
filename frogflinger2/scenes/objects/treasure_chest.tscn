@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bc63arhjt4trj"]
+
+[ext_resource type="Script" uid="uid://cylnmmp2m3ef2" path="res://scripts/objects/treasure_chest.gd" id="1_qn0kb"]
+[ext_resource type="Texture2D" uid="uid://c6hhuum8lnupo" path="res://assets/characters/player/frog_moving_sheet.png" id="2_s3em4"]
+[ext_resource type="PackedScene" uid="uid://d3qlf4xvtfr2l" path="res://scenes/ui/health_component.tscn" id="3_3gda3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yd08y"]
+atlas = ExtResource("2_s3em4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qig7"]
+atlas = ExtResource("2_s3em4")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lgnc"]
+atlas = ExtResource("2_s3em4")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yknie"]
+atlas = ExtResource("2_s3em4")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yd08y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qig7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1lgnc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yknie")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
+radius = 15.033297
+
+[node name="TreasureChest" type="StaticBody2D" unique_id=1728792275]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_qn0kb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1744129814]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+frame = 1
+frame_progress = 0.4304436
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1901855998]
+shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="HealthComponent" parent="." unique_id=395717824 instance=ExtResource("3_3gda3")]
+position = Vector2(0, 18)

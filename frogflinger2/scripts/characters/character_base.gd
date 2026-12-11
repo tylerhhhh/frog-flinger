@@ -5,8 +5,7 @@ extends CharacterBody2D
 #enum Status { ACTIVE, LAUNCHED }
 #var status : int = Status.ACTIVE
 
-@export var max_health := 30
-var health : int
+@onready var health_component : HealthComponent = $HealthComponent
 
 @export var invulnerability_frames := 8
 var _iframes_left := 0
@@ -28,7 +27,7 @@ var invulnerable : bool:
 @export var animated_sprite : AnimatedSprite2D
 
 func _ready() -> void:
-	health = max_health
+	health_component.health_zero.connect(die)
 
 func _process(delta: float) -> void:
 	if velocity.x != 0:
@@ -70,8 +69,13 @@ func launched_physics(delta:float) -> void:
 		var hit := col.get_collider()
 		var smashed_through := false
 		
+		# Handle collisions with characters seperately to non-character objects
 		if hit is CharacterBase:
 			smashed_through = _resolve_launch_hit(hit, before.length())
+		else:
+			deal_damage(hit, _get_impact_damage(before.length()))
+			Effects.screen_shake(1,.1)
+			Effects.hit_stop(.02)
 		
 		if smashed_through:
 			velocity = before * smash_through_damping
@@ -83,25 +87,18 @@ func launched_physics(delta:float) -> void:
 			if hit is CharacterBase:
 				Effects.screen_shake(2,.1)
 				Effects.hit_stop(.03)
-	
-	
-	#if velocity.length() < stop_speed: 
-		#status = Status.ACTIVE
-		#velocity = Vector2.ZERO
-		#on_launch_ended()
-
-#func on_launch_started() -> void: 
-	#state_machine.current_state.exit()
-#
-#func on_launch_ended() -> void: 
-	#state_machine.current_state.enter()
 
 func is_launched() -> bool:
 	return state_machine.current_state == launched_state
 
+func _get_impact_damage(impact_speed : float) -> int:
+	if impact_speed < impact_threshold:
+		return 0
+	return int((impact_speed - impact_threshold) / impact_scale) + 1
+
 func _resolve_launch_hit(hit:CharacterBase, impact_speed:float) -> bool:
-	var dmg = int(maxi(impact_speed - impact_threshold, 0.0) / impact_scale) + 1
-	var lethal := hit is EnemyBase and not hit.invulnerable and dmg >= hit.health
+	var dmg = _get_impact_damage(impact_speed)
+	var lethal := hit is EnemyBase and not hit.invulnerable and dmg >= hit.health_component.health
 	
 	#if hit.status == Status.LAUNCHED:
 	if hit.is_launched():
@@ -113,7 +110,8 @@ func _resolve_launch_hit(hit:CharacterBase, impact_speed:float) -> bool:
 	else: 
 		hit.launch(hit.global_position - global_position, velocity.length() * chain_transfer)
 	
-	deal_damage(hit, dmg)
+	if hit is EnemyBase:
+		deal_damage(hit, dmg)
 	
 	return lethal
 
@@ -121,22 +119,28 @@ func get_launch_return_state() -> State:
 	return state_machine.previous_state
 
 func start_invulnerability() -> void:
-	_iframes_left = invulnerability_frames
-
-func deal_damage(target:CharacterBase, amount:int): 
-	if target.invulnerable:
+	if is_queued_for_deletion():
 		return
 	
-	#print("Took ", amount, " damage!")
+	_iframes_left = invulnerability_frames
+
+func deal_damage(target:Node, amount:int):
+	if target.has_method("take_damage"):
+		target.take_damage(amount)
+
+func take_damage(amount : int):
+	if invulnerable:
+		return
 	
-	target.health = maxi(target.health - amount, 0)
-	if target.health == 0:
-		target.die()
-	else:
-		target.start_invulnerability()
+	health_component.modify_health(-amount)
+	
+	Effects.flash_canvas_item(animated_sprite)
+	
+	start_invulnerability()
 
 func die() -> void: 
-	print(name, " died.")
+	# Override per character
+	pass
 
 func play_animation(animation_name : StringName):
 	if not animated_sprite.sprite_frames.has_animation(animation_name):

@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://03rmppyisd4o"]
+
+[ext_resource type="PackedScene" uid="uid://d2k43cgd8bryt" path="res://scenes/level_base.tscn" id="1_nvdmj"]
+[ext_resource type="TileSet" uid="uid://ce7l5brrcsxce" path="res://assets/world/grass_tileset.tres" id="2_b7kw5"]
+[ext_resource type="Script" uid="uid://civaywcdqkw7a" path="res://scripts/levels/level_fight.gd" id="2_mw7dy"]
+[ext_resource type="Texture2D" uid="uid://drst0au55n5ni" path="res://assets/world/level_border_01.png" id="3_mw7dy"]
+[ext_resource type="Script" uid="uid://b2el5jyv43geo" path="res://scripts/wavemanager/wave_manager.gd" id="4_q2pv6"]
+[ext_resource type="Script" uid="uid://bge74lubefx" path="res://scripts/enemyspawner/enemy_spawner.gd" id="5_1bb7m"]
+[ext_resource type="Resource" uid="uid://btpbuef7r0sya" path="res://scripts/resources/spawning/pools/pool_test.tres" id="6_50752"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pbclu"]
+texture = ExtResource("3_mw7dy")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2nrbp"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_pbclu")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7f262"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dnebr"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p0qgv"]
+size = Vector2(16, 352)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y827q"]
+size = Vector2(16, 352)
+
+[node name="FightLevel" unique_id=24121110 node_paths=PackedStringArray("player") instance=ExtResource("1_nvdmj")]
+script = ExtResource("2_mw7dy")
+player = NodePath("Player")
+
+[node name="Ground" parent="World" parent_id_path=PackedInt32Array(307732286) index="0" unique_id=1691350610]
+tile_set = ExtResource("2_b7kw5")
+
+[node name="Flowers" parent="World" parent_id_path=PackedInt32Array(307732286) index="1" unique_id=1783225125]
+tile_set = ExtResource("2_b7kw5")
+
+[node name="Border" parent="World" parent_id_path=PackedInt32Array(307732286) index="2" unique_id=1131198723]
+tile_set = SubResource("TileSet_2nrbp")
+
+[node name="NorthWall" type="StaticBody2D" parent="World/Colliders" parent_id_path=PackedInt32Array(1134656794) index="0" unique_id=2057979379]
+z_index = 20
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Colliders/NorthWall" index="0" unique_id=286289630]
+position = Vector2(320, 8)
+shape = SubResource("RectangleShape2D_7f262")
+
+[node name="SouthWall" type="StaticBody2D" parent="World/Colliders" parent_id_path=PackedInt32Array(1134656794) index="1" unique_id=48636180]
+z_index = 20
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Colliders/SouthWall" index="0" unique_id=827561378]
+position = Vector2(320, 344)
+shape = SubResource("RectangleShape2D_dnebr")
+
+[node name="WestWall" type="StaticBody2D" parent="World/Colliders" parent_id_path=PackedInt32Array(1134656794) index="2" unique_id=259141184]
+z_index = 20
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Colliders/WestWall" index="0" unique_id=1525529706]
+position = Vector2(8, 176)
+shape = SubResource("RectangleShape2D_p0qgv")
+
+[node name="EastWall" type="StaticBody2D" parent="World/Colliders" parent_id_path=PackedInt32Array(1134656794) index="3" unique_id=1732764732]
+z_index = 20
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Colliders/EastWall" index="0" unique_id=530835375]
+position = Vector2(632, 176)
+shape = SubResource("RectangleShape2D_y827q")
+
+[node name="Player" parent="." index="2" unique_id=2055000127]
+position = Vector2(320, 180)
+
+[node name="WaveManager" type="Node" parent="." index="4" unique_id=799881428]
+script = ExtResource("4_q2pv6")
+metadata/_custom_type_script = "uid://b2el5jyv43geo"
+
+[node name="EnemySpawner" type="Node" parent="WaveManager" index="0" unique_id=561085175 node_paths=PackedStringArray("spawn_points")]
+script = ExtResource("5_1bb7m")
+spawn_pool = ExtResource("6_50752")
+spawn_points = [NodePath("SpawnPoints/SpawnPoint1"), NodePath("SpawnPoints/SpawnPoint2"), NodePath("SpawnPoints/SpawnPoint3"), NodePath("SpawnPoints/SpawnPoint4"), NodePath("SpawnPoints/SpawnPoint5")]
+
+[node name="EnemyContainer" type="Node" parent="WaveManager/EnemySpawner" index="0" unique_id=876457301]
+
+[node name="SpawnPoints" type="Node" parent="WaveManager/EnemySpawner" index="1" unique_id=1583314842]
+
+[node name="SpawnPoint1" type="Marker2D" parent="WaveManager/EnemySpawner/SpawnPoints" index="0" unique_id=1020733919]
+position = Vector2(326, 55)
+
+[node name="SpawnPoint2" type="Marker2D" parent="WaveManager/EnemySpawner/SpawnPoints" index="1" unique_id=1101547816]
+position = Vector2(63, 167)
+
+[node name="SpawnPoint3" type="Marker2D" parent="WaveManager/EnemySpawner/SpawnPoints" index="2" unique_id=1204996183]
+position = Vector2(551, 132)
+
+[node name="SpawnPoint4" type="Marker2D" parent="WaveManager/EnemySpawner/SpawnPoints" index="3" unique_id=862938368]
+position = Vector2(65, 319)
+
+[node name="SpawnPoint5" type="Marker2D" parent="WaveManager/EnemySpawner/SpawnPoints" index="4" unique_id=1659779517]
+position = Vector2(550, 303)
