@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cw6y7ld4as3nv"]
+
+[ext_resource type="Script" uid="uid://dbgpolhsnchwr" path="res://characters/base/character_base.gd" id="1_2wgqy"]
+[ext_resource type="PackedScene" uid="uid://m3rsebwn84bq" path="res://scenes/effects/shadow.tscn" id="2_m61w4"]
+[ext_resource type="Script" uid="uid://bfgwxgiobacgg" path="res://systems/statemachine/state_machine.gd" id="3_2wgqy"]
+[ext_resource type="Script" uid="uid://dix2axyjwwuwq" path="res://systems/statemachine/states/shared/character_launched.gd" id="4_5tbtg"]
+[ext_resource type="PackedScene" uid="uid://d3qlf4xvtfr2l" path="res://scenes/ui/health_component.tscn" id="5_m462f"]
+[ext_resource type="Script" uid="uid://c7hoedocpcmqv" path="res://scripts/components/statcomponent/stat_component.gd" id="6_lus1e"]
+
+[node name="CharacterBase" type="CharacterBody2D" unique_id=1032490774 node_paths=PackedStringArray("animated_sprite")]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_2wgqy")
+animated_sprite = NodePath("AnimatedSprite")
+
+[node name="Shadow" parent="." unique_id=384771800 instance=ExtResource("2_m61w4")]
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=821237731]
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1790865299]
+
+[node name="StateMachine" type="Node" parent="." unique_id=957510047]
+script = ExtResource("3_2wgqy")
+metadata/_custom_type_script = "uid://bfgwxgiobacgg"
+
+[node name="Launched" type="Node" parent="StateMachine" unique_id=360885349]
+script = ExtResource("4_5tbtg")
+metadata/_custom_type_script = "uid://dix2axyjwwuwq"
+
+[node name="HealthComponent" parent="." unique_id=395717824 instance=ExtResource("5_m462f")]
+
+[node name="StatComponent" type="Node" parent="." unique_id=24074012]
+script = ExtResource("6_lus1e")
+metadata/_custom_type_script = "uid://c7hoedocpcmqv"

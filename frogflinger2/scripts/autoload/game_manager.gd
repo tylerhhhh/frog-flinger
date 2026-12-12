@@ -13,7 +13,7 @@ var player_health : int
 var player_gold : int
 
 func _input(event: InputEvent) -> void:
-	if Input.is_key_pressed(KEY_SPACE):
+	if Input.is_key_pressed(KEY_TAB):
 		start_run()
 
 func start_run() -> void:

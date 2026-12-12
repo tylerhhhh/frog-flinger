@@ -1,0 +1,2 @@
+class_name PassiveItemData
+extends ItemData

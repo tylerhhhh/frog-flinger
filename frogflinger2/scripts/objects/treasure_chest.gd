@@ -5,6 +5,7 @@ signal chest_opened
 
 @export var gold_reward := 5
 
+@onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_component : HealthComponent = $HealthComponent
 
 var opened := false
@@ -16,6 +17,7 @@ func take_damage(amount : int):
 	if opened:
 		return
 	
+	animated_sprite.play("hit")
 	health_component.modify_health(-amount)
 
 func _on_health_zero():
@@ -24,4 +26,4 @@ func _on_health_zero():
 	print("Chest opened, received ", gold_reward, " gold.")
 	
 	chest_opened.emit()
-	queue_free() # Update later
+	animated_sprite.play("open")

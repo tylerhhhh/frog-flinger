@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BoonItemData" format=3 uid="uid://y4wffs34cwun"]
+
+[ext_resource type="Script" uid="uid://3rxeni73fk4m" path="res://items/base/boon_item_data.gd" id="1_fxvdb"]
+[ext_resource type="Texture2D" uid="uid://caph1ngiuwkg" path="res://items/passive/extraheart/extra_heart.png" id="1_v3s5c"]
+
+[resource]
+script = ExtResource("1_fxvdb")
+item_name = "boon test"
+description = "boon test"
+icon = ExtResource("1_v3s5c")
+price = 4
+metadata/_custom_type_script = "uid://3rxeni73fk4m"

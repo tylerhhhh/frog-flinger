@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ActiveItemData" format=3 uid="uid://5muskxq7h4q3"]
+
+[ext_resource type="Script" uid="uid://mxmo5ma1huv2" path="res://items/base/active_item_data.gd" id="1_1u1ub"]
+[ext_resource type="Texture2D" uid="uid://cb1iowsismk0c" path="res://items/active/battery/battery.png" id="1_6ts6l"]
+[ext_resource type="Script" uid="uid://b775qxhxphlf0" path="res://items/base/item_effect.gd" id="1_hwpyg"]
+[ext_resource type="PackedScene" uid="uid://dex0jblvxyg5b" path="res://items/active/testactive/ia_test.tscn" id="3_7m3nv"]
+
+[resource]
+script = ExtResource("1_1u1ub")
+charges = 1
+item_action = ExtResource("3_7m3nv")
+item_name = "active test"
+description = "active test"
+icon = ExtResource("1_6ts6l")
+price = 5
+metadata/_custom_type_script = "uid://mxmo5ma1huv2"

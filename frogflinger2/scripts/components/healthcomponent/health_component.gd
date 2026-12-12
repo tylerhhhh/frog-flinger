@@ -27,3 +27,7 @@ func modify_health(amount : int):
 func set_health(amount : int):
 	health = clampi(amount, 0, max_health)
 	health_changed.emit(health, max_health)
+
+func set_max_health(value : int):
+	max_health = value
+	set_health(min(health, max_health))

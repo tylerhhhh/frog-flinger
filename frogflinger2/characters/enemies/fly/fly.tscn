@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://b4keg0uus0551"]
+
+[ext_resource type="PackedScene" uid="uid://cw6y7ld4as3nv" path="res://characters/base/character_base.tscn" id="1_ngqba"]
+[ext_resource type="Script" uid="uid://dg3v1ts8w57en" path="res://characters/enemies/base/enemy_base.gd" id="2_ngqba"]
+[ext_resource type="PackedScene" uid="uid://bd86ye4o8sosg" path="res://scenes/effects/explosion_gore.tscn" id="3_3tm08"]
+[ext_resource type="Texture2D" uid="uid://blnajqlbvel1x" path="res://characters/enemies/fly/fly_moving_sheet.png" id="4_2bl3h"]
+[ext_resource type="Script" uid="uid://bbjlp5gfb7esm" path="res://systems/statemachine/states/enemy/enemy_idle_to_chase.gd" id="5_ngqba"]
+[ext_resource type="Script" uid="uid://dufxijnrpcah1" path="res://systems/statemachine/states/enemy/enemy_simple_chase.gd" id="6_n4qun"]
+[ext_resource type="Script" uid="uid://btcdsk2qc4lxu" path="res://systems/statemachine/states/enemy/enemy_simple_attack.gd" id="7_3tm08"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5y354"]
+atlas = ExtResource("4_2bl3h")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6bsl"]
+atlas = ExtResource("4_2bl3h")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sjry2"]
+atlas = ExtResource("4_2bl3h")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogqcn"]
+atlas = ExtResource("4_2bl3h")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qm5ft"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5y354")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6bsl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sjry2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogqcn")
+}],
+"loop": 1,
+"name": &"moving",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8153q"]
+radius = 9.0
+
+[node name="Fly" unique_id=866882102 instance=ExtResource("1_ngqba")]
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("2_ngqba")
+death_effect = ExtResource("3_3tm08")
+
+[node name="Shadow" parent="." index="0" unique_id=384771800]
+position = Vector2(0, 13)
+width = 8
+height = 4
+
+[node name="AnimatedSprite" parent="." index="1" unique_id=821237731]
+sprite_frames = SubResource("SpriteFrames_qm5ft")
+animation = &"moving"
+frame_progress = 0.8692017
+
+[node name="Collider" parent="." index="2" unique_id=1790865299]
+shape = SubResource("CircleShape2D_8153q")
+
+[node name="StateMachine" parent="." index="3" unique_id=957510047 node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" index="0" unique_id=2077238097 node_paths=PackedStringArray("chase_state")]
+script = ExtResource("5_ngqba")
+chase_state = NodePath("../Chase")
+metadata/_custom_type_script = "uid://dumic7d88ou7m"
+
+[node name="Chase" type="Node" parent="StateMachine" index="1" unique_id=1186038198 node_paths=PackedStringArray("idle_state", "attack_state")]
+script = ExtResource("6_n4qun")
+idle_state = NodePath("../Idle")
+attack_state = NodePath("../Attack")
+metadata/_custom_type_script = "uid://dumic7d88ou7m"
+
+[node name="Attack" type="Node" parent="StateMachine" index="2" unique_id=1490530843 node_paths=PackedStringArray("chase_state")]
+script = ExtResource("7_3tm08")
+damage = 1
+chase_state = NodePath("../Chase")
+metadata/_custom_type_script = "uid://dumic7d88ou7m"
+
+[node name="HealthComponent" parent="." index="4" unique_id=395717824]
+position = Vector2(0, 18)
+max_health = 20
