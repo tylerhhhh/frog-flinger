@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c30ix81u0xbvp" path="res://map/map_generator.gd" id="1_1j1lv"]
 [ext_resource type="Script" uid="uid://b7qycg36hn4j2" path="res://map/map.gd" id="1_fpdas"]
-[ext_resource type="Texture2D" uid="uid://drst0au55n5ni" path="res://assets/world/level_border_01.png" id="2_db2vl"]
+[ext_resource type="Texture2D" uid="uid://drst0au55n5ni" path="res://assets/world/borders/level_border_01.png" id="2_db2vl"]
 [ext_resource type="Resource" uid="uid://v5pkhjn3frl4" path="res://levels/boss/level_boss.tres" id="3_05abr"]
 [ext_resource type="Resource" uid="uid://bcxkr884rhufq" path="res://levels/campfire/level_campfire.tres" id="4_db2vl"]
 [ext_resource type="Resource" uid="uid://bnlvruoweprmm" path="res://levels/fight/level_fight.tres" id="5_xvo3l"]

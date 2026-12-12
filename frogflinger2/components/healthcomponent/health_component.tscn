@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d3qlf4xvtfr2l"]
 
-[ext_resource type="Script" uid="uid://dsef406xi1hja" path="res://scripts/components/healthcomponent/health_component.gd" id="1_6nsna"]
-[ext_resource type="Script" uid="uid://co11b7oejc5fu" path="res://scripts/components/healthcomponent/health_bar.gd" id="2_e2b03"]
+[ext_resource type="Script" uid="uid://dsef406xi1hja" path="res://components/healthcomponent/health_component.gd" id="1_6nsna"]
+[ext_resource type="Script" uid="uid://co11b7oejc5fu" path="res://components/healthcomponent/health_bar.gd" id="2_e2b03"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fisrj"]
 bg_color = Color(1, 1, 1, 1)

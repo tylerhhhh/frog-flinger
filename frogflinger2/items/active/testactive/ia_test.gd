@@ -1,6 +1,6 @@
 extends ItemAction
 
-var particles : PackedScene = preload("res://scenes/effects/explosion_gore.tscn")
+var particles : PackedScene = preload("res://effects/particles/explosion_gore.tscn")
 
 func activate():
 	print("ACTIVATED")

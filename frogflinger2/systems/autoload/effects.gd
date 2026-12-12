@@ -1,6 +1,6 @@
 extends Node
 
-const FLASH_SHADER = preload("res://shaders/sprite_flash.gdshader")
+const FLASH_SHADER = preload("res://effects/shaders/sprite_flash.gdshader")
 
 var active_flashes := {}
 

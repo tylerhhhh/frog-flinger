@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cw6y7ld4as3nv" path="res://characters/base/character_base.tscn" id="1_ngqba"]
 [ext_resource type="Script" uid="uid://dg3v1ts8w57en" path="res://characters/enemies/base/enemy_base.gd" id="2_ngqba"]
-[ext_resource type="PackedScene" uid="uid://bd86ye4o8sosg" path="res://scenes/effects/explosion_gore.tscn" id="3_3tm08"]
+[ext_resource type="PackedScene" uid="uid://bd86ye4o8sosg" path="res://effects/particles/explosion_gore.tscn" id="3_3tm08"]
 [ext_resource type="Texture2D" uid="uid://blnajqlbvel1x" path="res://characters/enemies/fly/fly_moving_sheet.png" id="4_2bl3h"]
 [ext_resource type="Script" uid="uid://bbjlp5gfb7esm" path="res://systems/statemachine/states/enemy/enemy_idle_to_chase.gd" id="5_ngqba"]
 [ext_resource type="Script" uid="uid://dufxijnrpcah1" path="res://systems/statemachine/states/enemy/enemy_simple_chase.gd" id="6_n4qun"]

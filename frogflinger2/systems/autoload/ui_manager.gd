@@ -18,7 +18,7 @@ func setup(layer : CanvasLayer):
 	canvas_layer.add_child(transition_overlay)
 	
 	transition_material = ShaderMaterial.new()
-	transition_material.shader = preload("res://shaders/iris_transition_shader.gdshader")
+	transition_material.shader = preload("res://effects/shaders/iris_transition_shader.gdshader")
 	transition_material.set_shader_parameter("radius", iris_radius)
 	transition_overlay.material = transition_material
 

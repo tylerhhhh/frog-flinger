@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bc63arhjt4trj"]
 
-[ext_resource type="Script" uid="uid://cylnmmp2m3ef2" path="res://scripts/objects/treasure_chest.gd" id="1_qn0kb"]
-[ext_resource type="Texture2D" uid="uid://cdxnpp1mao3ey" path="res://chest_01.png" id="2_qn0kb"]
-[ext_resource type="PackedScene" uid="uid://m3rsebwn84bq" path="res://scenes/effects/shadow.tscn" id="2_s3em4"]
-[ext_resource type="PackedScene" uid="uid://d3qlf4xvtfr2l" path="res://scenes/ui/health_component.tscn" id="3_3gda3"]
+[ext_resource type="Script" uid="uid://cylnmmp2m3ef2" path="res://objects/chests/treasure_chest.gd" id="1_qn0kb"]
+[ext_resource type="Texture2D" uid="uid://cdxnpp1mao3ey" path="res://objects/chests/chest_01.png" id="2_qn0kb"]
+[ext_resource type="PackedScene" uid="uid://m3rsebwn84bq" path="res://effects/screen/shadow.tscn" id="2_s3em4"]
+[ext_resource type="PackedScene" uid="uid://d3qlf4xvtfr2l" path="res://components/healthcomponent/health_component.tscn" id="3_3gda3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s3em4"]
 atlas = ExtResource("2_qn0kb")

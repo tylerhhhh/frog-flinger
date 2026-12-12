@@ -189,7 +189,6 @@ func _set_level_randomly(level_to_set : Level) -> void:
 	
 	var chosen_index := rng.rand_weighted(PackedFloat32Array(weights))
 	level_to_set.type = valid_pool[chosen_index]
-	level_to_set.type = treasure_level_type
 
 func _level_has_parent_of_type(level : Level, type : LevelData) -> bool:
 	var parents : Array[Level] = []

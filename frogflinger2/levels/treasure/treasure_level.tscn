@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://d2k43cgd8bryt" path="res://levels/base/level_base.tscn" id="1_gi64r"]
 [ext_resource type="Script" uid="uid://bi4rssejvd8l5" path="res://levels/treasure/level_treasure.gd" id="2_gi64r"]
-[ext_resource type="TileSet" uid="uid://ce7l5brrcsxce" path="res://assets/world/grass_tileset.tres" id="3_qmk7k"]
-[ext_resource type="TileSet" uid="uid://cte6p6tchk713" path="res://assets/world/border_tileset_01.tres" id="4_hwafj"]
-[ext_resource type="PackedScene" uid="uid://bc63arhjt4trj" path="res://scenes/objects/treasure_chest.tscn" id="5_hm83f"]
+[ext_resource type="TileSet" uid="uid://ce7l5brrcsxce" path="res://assets/world/grass/grass_tileset.tres" id="3_qmk7k"]
+[ext_resource type="TileSet" uid="uid://cte6p6tchk713" path="res://assets/world/borders/border_tileset_01.tres" id="4_hwafj"]
+[ext_resource type="PackedScene" uid="uid://bc63arhjt4trj" path="res://objects/chests/treasure_chest.tscn" id="5_hm83f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5dd2f"]
 size = Vector2(384, 16)

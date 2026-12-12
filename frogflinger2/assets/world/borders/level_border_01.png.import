@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvkiyj836t2hp"
-path="res://.godot/imported/particles_gore.png-18b099a71e7f268b2956fdd9dd808c22.ctex"
+uid="uid://drst0au55n5ni"
+path="res://.godot/imported/level_border_01.png-dde199d8080a9461782f585cf0659d5a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://particles_gore.png"
-dest_files=["res://.godot/imported/particles_gore.png-18b099a71e7f268b2956fdd9dd808c22.ctex"]
+source_file="res://assets/world/borders/level_border_01.png"
+dest_files=["res://.godot/imported/level_border_01.png-dde199d8080a9461782f585cf0659d5a.ctex"]
 
 [params]
 

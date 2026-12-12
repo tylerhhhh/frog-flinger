@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bd86ye4o8sosg"]
 
-[ext_resource type="Texture2D" uid="uid://dvkiyj836t2hp" path="res://particles_gore.png" id="1_qko4u"]
-[ext_resource type="Script" uid="uid://b54ww657xtqux" path="res://scripts/effects/cpu_particles_effect.gd" id="2_1qjda"]
+[ext_resource type="Texture2D" uid="uid://dvkiyj836t2hp" path="res://effects/particles/particles_gore.png" id="1_qko4u"]
+[ext_resource type="Script" uid="uid://b54ww657xtqux" path="res://effects/particles/cpu_particles_effect.gd" id="2_1qjda"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3pyn2"]
 particles_animation = true
