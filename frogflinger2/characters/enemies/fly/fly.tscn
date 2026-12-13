@@ -4,9 +4,9 @@
 [ext_resource type="Script" uid="uid://dg3v1ts8w57en" path="res://characters/enemies/base/enemy_base.gd" id="2_ngqba"]
 [ext_resource type="PackedScene" uid="uid://bd86ye4o8sosg" path="res://effects/particles/explosion_gore.tscn" id="3_3tm08"]
 [ext_resource type="Texture2D" uid="uid://blnajqlbvel1x" path="res://characters/enemies/fly/fly_moving_sheet.png" id="4_2bl3h"]
-[ext_resource type="Script" uid="uid://bbjlp5gfb7esm" path="res://systems/statemachine/states/enemy/enemy_idle_to_chase.gd" id="5_ngqba"]
-[ext_resource type="Script" uid="uid://dufxijnrpcah1" path="res://systems/statemachine/states/enemy/enemy_simple_chase.gd" id="6_n4qun"]
-[ext_resource type="Script" uid="uid://btcdsk2qc4lxu" path="res://systems/statemachine/states/enemy/enemy_simple_attack.gd" id="7_3tm08"]
+[ext_resource type="Script" uid="uid://bbjlp5gfb7esm" path="res://systems/state_machine/states/enemy/enemy_idle_to_chase.gd" id="5_ngqba"]
+[ext_resource type="Script" uid="uid://dufxijnrpcah1" path="res://systems/state_machine/states/enemy/enemy_simple_chase.gd" id="6_n4qun"]
+[ext_resource type="Script" uid="uid://btcdsk2qc4lxu" path="res://systems/state_machine/states/enemy/enemy_simple_attack.gd" id="7_3tm08"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5y354"]
 atlas = ExtResource("4_2bl3h")

@@ -25,11 +25,22 @@ func close_map():
 	map.hide_map()
 
 func _on_level_completed() -> void:
+	await UiManager.transition_out()
+	
+	LevelManager.unload_level()
 	map.unlock_next_levels()
 	open_map()
+	
+	await UiManager.transition_in()
 
 func _on_map_requested():
 	open_map()
 
-func _on_level_requested(_level : Level):
+func _on_level_requested(level : Level):
+	await UiManager.transition_out()
+	
+	LevelManager.load_level(level)
+	
 	close_map()
+	
+	await UiManager.transition_in()

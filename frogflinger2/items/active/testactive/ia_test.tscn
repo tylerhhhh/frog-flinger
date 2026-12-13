@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://dex0jblvxyg5b"]
-
-[ext_resource type="PackedScene" uid="uid://ch3blklw76oh0" path="res://items/base/item_action.tscn" id="2_base"]
-[ext_resource type="Script" uid="uid://dwau5ecl01lom" path="res://items/active/testactive/ia_test.gd" id="1_ejrv8"]
-
-[node name="ItemAction" instance=ExtResource("2_base")]
-script = ExtResource("1_ejrv8")

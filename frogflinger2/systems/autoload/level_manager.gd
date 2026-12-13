@@ -7,7 +7,7 @@ var current_level : LevelBase
 var player : Player
 
 func _ready() -> void:
-	GameManager.level_requested.connect(load_level)
+	#GameManager.level_requested.connect(load_level)
 	GameManager.run_started.connect(unload_level)
 	pass
 
@@ -40,5 +40,5 @@ func unload_level():
 	
 
 func _on_level_complete():
-	unload_level()
+	#unload_level()
 	level_complete.emit()

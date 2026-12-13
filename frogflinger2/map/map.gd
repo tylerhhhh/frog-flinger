@@ -102,7 +102,6 @@ func _on_map_level_selected(level : Level) -> void:
 	#floors_climbed += 1
 	GameManager.on_level_selected(level)
 
-@warning_ignore("shadowed_global_identifier")
 func unlock_floor(floor : int) -> void:
 	for map_level : MapLevel in levels.get_children():
 		if map_level.level.row == floor:

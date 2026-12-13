@@ -27,6 +27,7 @@ Effects="*uid://ko533jx44lc0"
 UiManager="*uid://c4s4cvoijt2g0"
 LevelManager="*uid://7ajpjep5sdwi"
 InventoryManager="*uid://tno1gb4jopqr"
+ItemTriggerManager="*uid://c0ca231uxubrs"
 
 [display]
 
@@ -36,6 +37,17 @@ window/size/window_width_override=960
 window/size/window_height_override=540
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/item_creator/plugin.cfg")
+
+[file_customization]
+
+folder_colors={
+"res://addons/": "gray",
+"res://items/": "red"
+}
 
 [global_group]
 

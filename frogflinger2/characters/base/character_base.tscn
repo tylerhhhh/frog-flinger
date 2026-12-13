@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dbgpolhsnchwr" path="res://characters/base/character_base.gd" id="1_2wgqy"]
 [ext_resource type="PackedScene" uid="uid://m3rsebwn84bq" path="res://effects/screen/shadow.tscn" id="2_m61w4"]
-[ext_resource type="Script" uid="uid://bfgwxgiobacgg" path="res://systems/statemachine/state_machine.gd" id="3_2wgqy"]
-[ext_resource type="Script" uid="uid://dix2axyjwwuwq" path="res://systems/statemachine/states/shared/character_launched.gd" id="4_5tbtg"]
-[ext_resource type="PackedScene" uid="uid://d3qlf4xvtfr2l" path="res://components/healthcomponent/health_component.tscn" id="5_m462f"]
-[ext_resource type="Script" uid="uid://c7hoedocpcmqv" path="res://components/statcomponent/stat_component.gd" id="6_lus1e"]
+[ext_resource type="Script" uid="uid://bfgwxgiobacgg" path="res://systems/state_machine/state_machine.gd" id="3_2wgqy"]
+[ext_resource type="Script" uid="uid://dix2axyjwwuwq" path="res://systems/state_machine/states/shared/character_launched.gd" id="4_5tbtg"]
+[ext_resource type="PackedScene" uid="uid://d3qlf4xvtfr2l" path="res://components/health/health_component.tscn" id="5_m462f"]
+[ext_resource type="Script" uid="uid://c7hoedocpcmqv" path="res://components/stats/stat_component.gd" id="6_lus1e"]
 
 [node name="CharacterBase" type="CharacterBody2D" unique_id=1032490774 node_paths=PackedStringArray("animated_sprite")]
 collision_layer = 0

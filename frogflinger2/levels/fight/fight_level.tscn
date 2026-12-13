@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://civaywcdqkw7a" path="res://levels/fight/level_fight.gd" id="2_tqutx"]
 [ext_resource type="TileSet" uid="uid://ce7l5brrcsxce" path="res://assets/world/grass/grass_tileset.tres" id="3_bqdjp"]
-[ext_resource type="Script" uid="uid://b2el5jyv43geo" path="res://systems/wavemanager/wave_manager.gd" id="4_35i0l"]
+[ext_resource type="Script" uid="uid://b2el5jyv43geo" path="res://systems/waves/wave_manager.gd" id="4_35i0l"]
 [ext_resource type="Texture2D" uid="uid://drst0au55n5ni" path="res://assets/world/borders/level_border_01.png" id="4_ftmin"]
-[ext_resource type="Script" uid="uid://bge74lubefx" path="res://systems/enemyspawner/enemy_spawner.gd" id="5_35i0l"]
-[ext_resource type="Resource" uid="uid://btpbuef7r0sya" path="res://systems/enemyspawner/pools/pool_test.tres" id="7_xwpyu"]
+[ext_resource type="Script" uid="uid://bge74lubefx" path="res://systems/enemy_spawning/enemy_spawner.gd" id="5_35i0l"]
+[ext_resource type="Resource" uid="uid://btpbuef7r0sya" path="res://systems/enemy_spawning/pools/pool_test.tres" id="7_xwpyu"]
 [ext_resource type="PackedScene" uid="uid://d2k43cgd8bryt" path="res://levels/base/level_base.tscn" id="10_base"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pbclu"]
@@ -92,7 +92,6 @@ position = Vector2(320, 180)
 
 [node name="WaveManager" type="Node" parent="." index="4" unique_id=799881428]
 script = ExtResource("4_35i0l")
-metadata/_custom_type_script = "uid://b2el5jyv43geo"
 
 [node name="EnemySpawner" type="Node" parent="WaveManager" index="0" unique_id=561085175 node_paths=PackedStringArray("spawn_points")]
 script = ExtResource("5_35i0l")

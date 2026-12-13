@@ -7,3 +7,4 @@ extends Resource
 @export var price : int
 
 @export var effects : Array[ItemEffect] = []
+@export var actions : Array[ItemActionData] = []

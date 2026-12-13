@@ -1,7 +1,7 @@
 shader_type canvas_item;
 
-uniform float radius = 2.0;
-uniform float edge_softness = 0.015;
+uniform float radius = 0.0;
+uniform float edge_softness = 0.0;
 
 void fragment() {
 	vec2 centered = UV - vec2(.5);

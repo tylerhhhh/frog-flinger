@@ -9,18 +9,6 @@ const FLOORS := 10
 const MAP_WIDTH := 7
 const PATHS := 6
 
-#const FIGHT_ROOM_WEIGHT := 10.0
-#const SHOP_ROOM_WEIGHT := 4.0
-#const CAMPFIRE_ROOM_WEIGHT := 3.5
-
-#var random_room_type_weights = {
-	#Room.Type.FIGHT: 0.0,
-	#Room.Type.CAMPFIRE: 0.0,
-	#Room.Type.SHOP: 0.0
-#}
-
-#var random_room_type_total_weight := 0.0
-
 @export_group("Level Types")
 @export var boss_level_type : LevelData
 @export var campfire_level_type : LevelData
@@ -139,13 +127,6 @@ func _setup_boss_level() -> void:
 			current_level.next_levels.append(boss_level)
 	
 	boss_level.type = boss_level_type
-
-#func _setup_random_room_weights() -> void:
-	#random_room_type_weights[Room.Type.FIGHT] = FIGHT_ROOM_WEIGHT
-	#random_room_type_weights[Room.Type.CAMPFIRE] = CAMPFIRE_ROOM_WEIGHT + FIGHT_ROOM_WEIGHT
-	#random_room_type_weights[Room.Type.SHOP] = SHOP_ROOM_WEIGHT + CAMPFIRE_ROOM_WEIGHT + FIGHT_ROOM_WEIGHT
-	#
-	#random_room_type_total_weight = random_room_type_weights[Room.Type.SHOP]
 
 func _setup_level_types() -> void:
 	#First floor is always a fight
